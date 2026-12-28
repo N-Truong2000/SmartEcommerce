@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
@@ -10,6 +10,11 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartEcommerce.ServiceDefaults", "backend\SmartEcommerce.ServiceDefaults\SmartEcommerce.ServiceDefaults.csproj", "{81C811F5-6EAA-4A4A-A79E-42CBFFE7BC16}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartEcommerce.ApiService", "backend\SmartEcommerce.ApiService\SmartEcommerce.ApiService.csproj", "{57F463F7-4511-4F0B-BA48-FC864E085F07}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{2A9F1B6C-8D4E-4F2A-9B3C-7E1D5A6F8C90}"
+	ProjectSection(SolutionItems) = preProject
+		Directory.Packages.props = Directory.Packages.props
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
