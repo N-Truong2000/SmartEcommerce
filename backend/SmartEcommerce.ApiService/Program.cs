@@ -1,47 +1,81 @@
+using Hangfire;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Scalar.AspNetCore;
+using SmartEcommerce.ApiService.Endpoints;
+using SmartEcommerce.Application;
+using SmartEcommerce.Infrastructure;
+using SmartEcommerce.Infrastructure.Auth;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add service defaults & Aspire client integrations.
+// Aspire defaults: OpenTelemetry, health checks, service discovery, resilience
 builder.AddServiceDefaults();
 
-// Add services to the container.
-builder.Services.AddProblemDetails();
+// Clean Architecture layers
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
 
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+// Problem details & OpenAPI (Scalar)
+builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
+
+// Keycloak JWT Authentication (configured via Keycloak section)
+var keycloak = builder.Configuration
+    .GetSection(KeycloakOptions.SectionName)
+    .Get<KeycloakOptions>() ?? new KeycloakOptions();
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        if (!string.IsNullOrWhiteSpace(keycloak.Authority))
+        {
+            options.Authority = keycloak.Authority;
+        }
+        options.Audience = keycloak.Audience;
+        options.RequireHttpsMetadata = keycloak.RequireHttpsMetadata;
+    });
+
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference(options =>
+    {
+        options.WithTitle("SmartEcommerce API");
+    });
 }
 
-string[] summaries = ["Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"];
+app.UseAuthentication();
+app.UseAuthorization();
 
-app.MapGet("/", () => "API service is running. Navigate to /weatherforecast to see sample data.");
+// Hangfire Dashboard (only expose when Hangfire storage is registered)
+var hangfireConnection = builder.Configuration.GetConnectionString("hangfiredb")
+    ?? builder.Configuration.GetConnectionString("smartecommercedb")
+    ?? builder.Configuration.GetConnectionString("DefaultConnection");
 
-app.MapGet("/weatherforecast", () =>
+if (!string.IsNullOrWhiteSpace(hangfireConnection))
 {
-    var forecast = Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    app.UseHangfireDashboard("/hangfire");
+}
 
+app.MapGet("/", () => Results.Ok(new
+{
+    Service = "SmartEcommerce.ApiService",
+    Docs = "/scalar",
+    OpenApi = "/openapi/v1.json",
+    Hangfire = "/hangfire"
+}))
+.WithTags("Meta")
+.WithName("GetApiInfo");
+
+app.MapProductEndpoints();
+app.MapJobEndpoints();
 app.MapDefaultEndpoints();
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

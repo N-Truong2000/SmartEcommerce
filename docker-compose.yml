@@ -1,0 +1,142 @@
+name: smartecommerce
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: smartecommerce-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-YourStrongPostgresPassword123!}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - smartecommerce
+
+  redis:
+    image: redis:7-alpine
+    container_name: smartecommerce-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - smartecommerce
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1
+    container_name: smartecommerce-keycloak
+    command: ["start-dev"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: ${POSTGRES_USER:-postgres}
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:-YourStrongPostgresPassword123!}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-YourStrongKeycloakPassword123!}
+      KC_HTTP_ENABLED: "true"
+    ports:
+      - "${KEYCLOAK_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - smartecommerce
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: smartecommerce-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-YourStrongSqlPassword123!}
+    ports:
+      - "${MSSQL_PORT:-1433}:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$${MSSQL_SA_PASSWORD}" -C -Q "SELECT 1" || exit 1
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 25s
+    networks:
+      - smartecommerce
+
+  apiservice:
+    build:
+      context: .
+      dockerfile: backend/SmartEcommerce.ApiService/Dockerfile
+    container_name: smartecommerce-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__smartecommercedb: Host=postgres;Port=5432;Database=smartecommerce;Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-YourStrongPostgresPassword123!}
+      ConnectionStrings__hangfiredb: Host=postgres;Port=5432;Database=hangfire;Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-YourStrongPostgresPassword123!}
+      ConnectionStrings__redis: redis:6379
+      Keycloak__Authority: http://keycloak:8080/realms/smartecommerce
+      Keycloak__Audience: smartecommerce-api
+      Keycloak__RequireHttpsMetadata: "false"
+    ports:
+      - "${API_PORT:-5456}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    networks:
+      - smartecommerce
+
+  cms:
+    build:
+      context: .
+      dockerfile: cms/SmartEcommerce.Cms/Dockerfile
+    container_name: smartecommerce-cms
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__umbracoDbDSN: Server=sqlserver,1433;Database=SmartEcommerceCms;User Id=sa;Password=${MSSQL_SA_PASSWORD:-YourStrongSqlPassword123!};TrustServerCertificate=true;
+      ConnectionStrings__umbracoDbDSN_ProviderName: Microsoft.Data.SqlClient
+    ports:
+      - "${CMS_PORT:-5500}:8080"
+    volumes:
+      - umbraco_media:/app/wwwroot/media
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - smartecommerce
+
+  webfrontend:
+    build:
+      context: ./frontend/SmartEcommerce.Web
+      dockerfile: Dockerfile
+    container_name: smartecommerce-web
+    ports:
+      - "${WEB_PORT:-4200}:80"
+    depends_on:
+      - apiservice
+    networks:
+      - smartecommerce
+
+volumes:
+  postgres_data:
+  redis_data:
+  sqlserver_data:
+  umbraco_media:
+
+networks:
+  smartecommerce:
+    driver: bridge

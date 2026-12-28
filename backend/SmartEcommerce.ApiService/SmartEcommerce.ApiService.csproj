@@ -7,11 +7,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\SmartEcommerce.Application\SmartEcommerce.Application.csproj" />
+    <ProjectReference Include="..\SmartEcommerce.Infrastructure\SmartEcommerce.Infrastructure.csproj" />
     <ProjectReference Include="..\SmartEcommerce.ServiceDefaults\SmartEcommerce.ServiceDefaults.csproj" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Hangfire.AspNetCore" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Scalar.AspNetCore" />
   </ItemGroup>
 
 </Project>
