@@ -1,5 +1,5 @@
 {
   "appHost": {
-    "path": "SmartEcommerce.AppHost/SmartEcommerce.AppHost.csproj"
+    "path": "backend/SmartEcommerce.AppHost/SmartEcommerce.AppHost.csproj"
   }
 }

@@ -1,0 +1,44 @@
+<main class="container">
+  <header class="header">
+    <div>
+      <h1>{{ title() }}</h1>
+      <p class="subtitle">Angular Frontend &bull; .NET Aspire Backend</p>
+    </div>
+    <button type="button" class="refresh-btn" (click)="loadForecasts()" [disabled]="loading()">
+      {{ loading() ? 'Đang tải...' : 'Tải lại API' }}
+    </button>
+  </header>
+
+  <section class="card">
+    <h2>Kiểm tra kết nối API (<code>/api/weatherforecast</code>)</h2>
+
+    @if (loading()) {
+      <p class="status">Đang gọi tới <code>apiservice</code>...</p>
+    } @else if (error()) {
+      <p class="status error">{{ error() }}</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày</th>
+            <th>Nhiệt độ (°C)</th>
+            <th>Nhiệt độ (°F)</th>
+            <th>Mô tả</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of forecasts(); track item.date) {
+            <tr>
+              <td>{{ item.date }}</td>
+              <td>{{ item.temperatureC }}</td>
+              <td>{{ item.temperatureF }}</td>
+              <td>{{ item.summary }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+
+  <router-outlet />
+</main>
