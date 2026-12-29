@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Api\SmartEcommerce.Api\SmartEcommerce.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Products\SmartEcommerce.Modules.Products.Application\SmartEcommerce.Modules.Products.Application.csproj" />
+    <ProjectReference Include="..\..\Modules\Products\SmartEcommerce.Modules.Products.Infrastructure\SmartEcommerce.Modules.Products.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Users\SmartEcommerce.Modules.Users.Application\SmartEcommerce.Modules.Users.Application.csproj" />
+    <ProjectReference Include="..\..\Modules\Users\SmartEcommerce.Modules.Users.Infrastructure\SmartEcommerce.Modules.Users.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+</Project>

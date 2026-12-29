@@ -1,0 +1,42 @@
+@Api_HostAddress = http://localhost:5456
+
+GET {{Api_HostAddress}}/
+Accept: application/json
+
+###
+
+GET {{Api_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+POST {{Api_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Mechanical Keyboard",
+  "sku": "KB-MECH-001",
+  "description": "Hot-swappable 75% keyboard",
+  "price": 129.99,
+  "stockQuantity": 25
+}
+
+###
+
+POST {{Api_HostAddress}}/api/users/register
+Content-Type: application/json
+
+{
+  "email": "customer@example.com",
+  "password": "StrongPassword123!",
+  "firstName": "Smart",
+  "lastName": "Customer"
+}
+
+###
+
+GET {{Api_HostAddress}}/api/users/me
+Authorization: Bearer <keycloak_access_token>
+Accept: application/json
+
+###

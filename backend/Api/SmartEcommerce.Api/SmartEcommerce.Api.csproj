@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\AppHost\SmartEcommerce.ServiceDefaults\SmartEcommerce.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\Common\SmartEcommerce.Common.Application\SmartEcommerce.Common.Application.csproj" />
+    <ProjectReference Include="..\..\Common\SmartEcommerce.Common.Infrastructure\SmartEcommerce.Common.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Common\SmartEcommerce.Common.Presentation\SmartEcommerce.Common.Presentation.csproj" />
+    <ProjectReference Include="..\..\Modules\Products\SmartEcommerce.Modules.Products.Infrastructure\SmartEcommerce.Modules.Products.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Users\SmartEcommerce.Modules.Users.Infrastructure\SmartEcommerce.Modules.Users.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire.AspNetCore" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Scalar.AspNetCore" />
+  </ItemGroup>
+
+</Project>

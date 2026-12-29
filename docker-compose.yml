@@ -78,7 +78,7 @@ services:
   apiservice:
     build:
       context: .
-      dockerfile: backend/SmartEcommerce.ApiService/Dockerfile
+      dockerfile: backend/Api/SmartEcommerce.Api/Dockerfile
     container_name: smartecommerce-api
     environment:
       ASPNETCORE_ENVIRONMENT: Development
@@ -88,6 +88,10 @@ services:
       Keycloak__Authority: http://keycloak:8080/realms/smartecommerce
       Keycloak__Audience: smartecommerce-api
       Keycloak__RequireHttpsMetadata: "false"
+      Keycloak__AdminUrl: http://keycloak:8080/admin/realms/smartecommerce/users
+      Keycloak__TokenUrl: http://keycloak:8080/realms/smartecommerce/protocol/openid-connect/token
+      Keycloak__ConfidentialClientId: ${KEYCLOAK_CONFIDENTIAL_CLIENT_ID:-smartecommerce-confidential-client}
+      Keycloak__ConfidentialClientSecret: ${KEYCLOAK_CONFIDENTIAL_CLIENT_SECRET:-}
     ports:
       - "${API_PORT:-5456}:8080"
     depends_on:
