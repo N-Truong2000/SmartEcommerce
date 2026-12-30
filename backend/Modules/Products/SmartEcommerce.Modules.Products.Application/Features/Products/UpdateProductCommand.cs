@@ -1,23 +1,5 @@
 namespace SmartEcommerce.Modules.Products.Application.Features.Products;
 
-<<<<<<< HEAD
-public sealed record UpdateProductCommand(
-    Guid Id,
-    string Name,
-    string? Description,
-    decimal Price,
-    int StockQuantity,
-    bool IsActive) : ICommand<ProductResponse>;
-
-public sealed class UpdateProductCommandHandler(
-    IProductsDbContext dbContext,
-    ICacheService cacheService,
-    IDateTimeProvider dateTimeProvider) : ICommandHandler<UpdateProductCommand, ProductResponse>
-{
-    public async Task<Result<ProductResponse>> Handle(
-        UpdateProductCommand request,
-        CancellationToken cancellationToken)
-=======
 public sealed record UpdateProductCommand(Guid Id,
                                           string Name,
                                           string? Description,
@@ -31,7 +13,6 @@ public sealed class UpdateProductCommandHandler(IProductsDbContext dbContext,
 {
     public async Task<Result<ProductResponse>> Handle(UpdateProductCommand request,
                                                       CancellationToken cancellationToken)
->>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
     {
         var product = await dbContext.Products.FirstOrDefaultAsync(p => p.Id == request.Id, cancellationToken);
         if (product is null)

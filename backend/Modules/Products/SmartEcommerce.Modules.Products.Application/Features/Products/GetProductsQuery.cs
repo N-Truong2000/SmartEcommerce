@@ -2,21 +2,11 @@ namespace SmartEcommerce.Modules.Products.Application.Features.Products;
 
 public sealed record GetProductsQuery() : IQuery<IReadOnlyList<ProductResponse>>;
 
-<<<<<<< HEAD
-public sealed class GetProductsQueryHandler(
-    IProductsDbContext dbContext,
-    ICacheService cacheService) : IQueryHandler<GetProductsQuery, IReadOnlyList<ProductResponse>>
-{
-    public async Task<Result<IReadOnlyList<ProductResponse>>> Handle(
-        GetProductsQuery request,
-        CancellationToken cancellationToken)
-=======
 public sealed class GetProductsQueryHandler(IProductsDbContext dbContext,
                                             ICacheService cacheService) : IQueryHandler<GetProductsQuery, IReadOnlyList<ProductResponse>>
 {
     public async Task<Result<IReadOnlyList<ProductResponse>>> Handle(GetProductsQuery request,
                                                                      CancellationToken cancellationToken)
->>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
     {
         var cached = await cacheService.GetAsync<List<ProductResponse>>(
             ProductMapping.ProductListCacheKey,

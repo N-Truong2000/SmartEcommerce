@@ -26,10 +26,9 @@
     <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.15" />
     <PackageVersion Include="Microsoft.Extensions.ServiceDiscovery" Version="10.10.0" />
 
-    <!-- Validation & CQRS -->
+    <!-- Validation -->
     <PackageVersion Include="FluentValidation" Version="12.2.0" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
-    <PackageVersion Include="MediatR" Version="12.5.0" />
 
     <!-- CQRS, Messaging & Outbox (WolverineFx) -->
     <PackageVersion Include="WolverineFx" Version="7.4.3" />

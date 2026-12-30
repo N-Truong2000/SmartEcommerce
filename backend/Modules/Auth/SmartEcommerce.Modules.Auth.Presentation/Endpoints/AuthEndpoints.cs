@@ -21,14 +21,6 @@ internal sealed class AuthEndpoints : IEndpoint
             .WithValidation<LogoutRequest>();
     }
 
-<<<<<<< HEAD
-    private static async Task<Results<Ok<AuthTokenResponse>, ProblemHttpResult>> Login(
-        LoginRequest request,
-        ISender sender,
-        CancellationToken cancellationToken)
-    {
-        var result = await sender.Send(new LoginCommand(request.Email, request.Password), cancellationToken);
-=======
     private static async Task<Results<Ok<AuthTokenResponse>, ProblemHttpResult>> Login(LoginRequest request,
                                                                                        IMessageBus bus,
                                                                                        CancellationToken cancellationToken)
@@ -36,20 +28,11 @@ internal sealed class AuthEndpoints : IEndpoint
         var result = await bus.InvokeAsync<Result<AuthTokenResponse>>(
             new LoginCommand(request.Email, request.Password),
             cancellationToken);
->>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
         return result.IsSuccess
             ? TypedResults.Ok(result.Value)
             : ApiResults.Problem(result);
     }
 
-<<<<<<< HEAD
-    private static async Task<Results<NoContent, ProblemHttpResult>> Logout(
-        LogoutRequest request,
-        ISender sender,
-        CancellationToken cancellationToken)
-    {
-        var result = await sender.Send(new LogoutCommand(request.RefreshToken), cancellationToken);
-=======
     private static async Task<Results<NoContent, ProblemHttpResult>> Logout(LogoutRequest request,
                                                                             IMessageBus bus,
                                                                             CancellationToken cancellationToken)
@@ -57,7 +40,6 @@ internal sealed class AuthEndpoints : IEndpoint
         var result = await bus.InvokeAsync<Result>(
             new LogoutCommand(request.RefreshToken),
             cancellationToken);
->>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
         return result.IsSuccess
             ? TypedResults.NoContent()
             : ApiResults.Problem(result);

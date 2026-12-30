@@ -1,18 +1,5 @@
 namespace SmartEcommerce.Modules.Auth.Application.Features.Authentication;
 
-<<<<<<< HEAD
-public sealed record LoginCommand(
-    string Email,
-    string Password) : ICommand<AuthTokenResponse>;
-
-public sealed class LoginCommandHandler(
-    IAuthIdentityProvider authIdentityProvider,
-    IUsersModuleApi usersModuleApi) : ICommandHandler<LoginCommand, AuthTokenResponse>
-{
-    public async Task<Result<AuthTokenResponse>> Handle(
-        LoginCommand request,
-        CancellationToken cancellationToken)
-=======
 public sealed record LoginCommand(string Email,
                                   string Password) : ICommand<AuthTokenResponse>;
 
@@ -21,7 +8,6 @@ public sealed class LoginCommandHandler(IAuthIdentityProvider authIdentityProvid
 {
     public async Task<Result<AuthTokenResponse>> Handle(LoginCommand request,
                                                         CancellationToken cancellationToken)
->>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
     {
         var normalizedEmail = request.Email.NormalizeLower();
         var user = await usersModuleApi.GetUserByEmailAsync(normalizedEmail, cancellationToken);
