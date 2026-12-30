@@ -1,9 +1,8 @@
 namespace SmartEcommerce.AppHost.Extensions;
 
-internal sealed record PostgresResources(
-    IResourceBuilder<PostgresServerResource> Server,
-    IResourceBuilder<PostgresDatabaseResource> AppDb,
-    IResourceBuilder<PostgresDatabaseResource> HangfireDb);
+internal sealed record PostgresResources(IResourceBuilder<PostgresServerResource> Server,
+                                         IResourceBuilder<PostgresDatabaseResource> AppDb,
+                                         IResourceBuilder<PostgresDatabaseResource> HangfireDb);
 
 internal static class PostgresExtensions
 {

@@ -20,7 +20,8 @@ internal sealed class KeycloakRoleClaimsTransformation(IOptions<KeycloakOptions>
         return Task.FromResult(principal);
     }
 
-    private static void AddRolesFromRealmAccess(ClaimsIdentity identity, HashSet<string> existingRoles)
+    private static void AddRolesFromRealmAccess(ClaimsIdentity identity,
+                                                HashSet<string> existingRoles)
     {
         var realmAccess = identity.FindFirst("realm_access")?.Value;
         if (string.IsNullOrWhiteSpace(realmAccess))
@@ -52,10 +53,9 @@ internal sealed class KeycloakRoleClaimsTransformation(IOptions<KeycloakOptions>
         }
     }
 
-    private static void AddRolesFromResourceAccess(
-        ClaimsIdentity identity,
-        HashSet<string> existingRoles,
-        string audience)
+    private static void AddRolesFromResourceAccess(ClaimsIdentity identity,
+                                                   HashSet<string> existingRoles,
+                                                   string audience)
     {
         if (string.IsNullOrWhiteSpace(audience))
         {

@@ -6,7 +6,8 @@ public interface IIntegrationEvent
     DateTimeOffset OccurredOnUtc { get; }
 }
 
-public abstract record IntegrationEvent(Guid Id, DateTimeOffset OccurredOnUtc) : IIntegrationEvent
+public abstract record IntegrationEvent(Guid Id,
+                                        DateTimeOffset OccurredOnUtc) : IIntegrationEvent
 {
     protected IntegrationEvent()
         : this(Guid.NewGuid(), DateTimeOffset.UtcNow)

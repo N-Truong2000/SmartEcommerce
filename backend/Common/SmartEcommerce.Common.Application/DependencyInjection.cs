@@ -2,9 +2,8 @@ namespace SmartEcommerce.Common.Application;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddCommonApplication(
-        this IServiceCollection services,
-        params Assembly[] moduleApplicationAssemblies)
+    public static IServiceCollection AddCommonApplication(this IServiceCollection services,
+                                                          params Assembly[] moduleApplicationAssemblies)
     {
         services.AddMediatR(config =>
         {

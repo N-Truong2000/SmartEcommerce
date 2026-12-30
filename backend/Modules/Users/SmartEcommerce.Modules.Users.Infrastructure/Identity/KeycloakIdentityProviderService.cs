@@ -1,16 +1,14 @@
 namespace SmartEcommerce.Modules.Users.Infrastructure.Identity;
 
-internal sealed class KeycloakIdentityProviderService(
-    KeycloakAdminClient keycloakAdminClient,
-    IOptions<KeycloakOptions> options,
-    ILogger<KeycloakIdentityProviderService> logger) : IIdentityProviderService
+internal sealed class KeycloakIdentityProviderService(KeycloakAdminClient keycloakAdminClient,
+                                                      IOptions<KeycloakOptions> options,
+                                                      ILogger<KeycloakIdentityProviderService> logger) : IIdentityProviderService
 {
     private const string PasswordCredentialType = "password";
     private readonly KeycloakOptions _options = options.Value;
 
-    public async Task<Result<string>> RegisterUserAsync(
-        IdentityRegistrationModel user,
-        CancellationToken cancellationToken = default)
+    public async Task<Result<string>> RegisterUserAsync(IdentityRegistrationModel user,
+                                                        CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(_options.ConfidentialClientId) ||
             string.IsNullOrWhiteSpace(_options.ConfidentialClientSecret))

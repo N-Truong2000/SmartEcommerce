@@ -15,7 +15,11 @@
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
     <PackageReference Include="MediatR" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+<<<<<<< HEAD
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+=======
+    <PackageReference Include="WolverineFx" />
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
   </ItemGroup>
 
 </Project>

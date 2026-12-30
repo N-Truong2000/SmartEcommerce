@@ -1,9 +1,8 @@
 namespace SmartEcommerce.IntegrationTests.Infrastructure;
 
-public sealed class TestAuthHandler(
-    IOptionsMonitor<AuthenticationSchemeOptions> options,
-    ILoggerFactory logger,
-    UrlEncoder encoder)
+public sealed class TestAuthHandler(IOptionsMonitor<AuthenticationSchemeOptions> options,
+                                    ILoggerFactory logger,
+                                    UrlEncoder encoder)
     : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
 {
     public const string SchemeName = "TestKeycloak";

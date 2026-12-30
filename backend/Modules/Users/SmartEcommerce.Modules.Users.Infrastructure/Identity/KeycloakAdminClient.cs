@@ -1,14 +1,12 @@
 namespace SmartEcommerce.Modules.Users.Infrastructure.Identity;
 
-internal sealed class KeycloakAdminClient(
-    HttpClient httpClient,
-    IOptions<KeycloakOptions> options)
+internal sealed class KeycloakAdminClient(HttpClient httpClient,
+                                          IOptions<KeycloakOptions> options)
 {
     private readonly KeycloakOptions _options = options.Value;
 
-    public async Task<Result<string>> RegisterUserAsync(
-        UserRepresentation user,
-        CancellationToken cancellationToken = default)
+    public async Task<Result<string>> RegisterUserAsync(UserRepresentation user,
+                                                        CancellationToken cancellationToken = default)
     {
         var adminUsersUrl = _options.ResolveAdminUsersUrl();
         if (string.IsNullOrWhiteSpace(adminUsersUrl))

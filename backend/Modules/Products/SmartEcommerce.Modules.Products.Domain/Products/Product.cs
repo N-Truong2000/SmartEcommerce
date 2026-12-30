@@ -13,13 +13,12 @@ public sealed class Product : BaseEntity
     public int StockQuantity { get; private set; }
     public bool IsActive { get; private set; } = true;
 
-    public static Result<Product> Create(
-        string name,
-        string sku,
-        string? description,
-        decimal price,
-        int stockQuantity,
-        DateTimeOffset createdAtUtc)
+    public static Result<Product> Create(string name,
+                                         string sku,
+                                         string? description,
+                                         decimal price,
+                                         int stockQuantity,
+                                         DateTimeOffset createdAtUtc)
     {
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -45,7 +44,7 @@ public sealed class Product : BaseEntity
         {
             Id = Guid.NewGuid(),
             Name = name.Trim(),
-            Sku = sku.Trim().ToUpperInvariant(),
+            Sku = sku.NormalizeUpper(),
             Description = description?.Trim(),
             Price = price,
             StockQuantity = stockQuantity,
@@ -53,17 +52,16 @@ public sealed class Product : BaseEntity
             CreatedAtUtc = createdAtUtc
         };
 
-        product.Raise(new ProductCreatedDomainEvent(product.Id, product.Sku));
+        product.Raise(new ProductCreatedDomainEvent(product.Id, product.Name, product.Sku, product.Price));
         return product;
     }
 
-    public Result Update(
-        string name,
-        string? description,
-        decimal price,
-        int stockQuantity,
-        bool isActive,
-        DateTimeOffset updatedAtUtc)
+    public Result Update(string name,
+                         string? description,
+                         decimal price,
+                         int stockQuantity,
+                         bool isActive,
+                         DateTimeOffset updatedAtUtc)
     {
         if (string.IsNullOrWhiteSpace(name))
         {

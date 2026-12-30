@@ -31,12 +31,20 @@ internal sealed class UserEndpoints : IEndpoint
             .WithSummary("Get user profile by ID");
     }
 
+<<<<<<< HEAD
     private static async Task<Results<Created<UserResponse>, ProblemHttpResult>> Register(
         RegisterUserRequest request,
         ISender sender,
         CancellationToken cancellationToken)
     {
         var result = await sender.Send(
+=======
+    private static async Task<Results<Created<UserResponse>, ProblemHttpResult>> Register(RegisterUserRequest request,
+                                                                                          IMessageBus bus,
+                                                                                          CancellationToken cancellationToken)
+    {
+        var result = await bus.InvokeAsync<Result<UserResponse>>(
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
             new RegisterUserCommand(request.Email, request.Password, request.FirstName, request.LastName),
             cancellationToken);
         return result.IsSuccess
@@ -44,22 +52,39 @@ internal sealed class UserEndpoints : IEndpoint
             : ApiResults.Problem(result);
     }
 
+<<<<<<< HEAD
     private static async Task<Results<Ok<UserResponse>, ProblemHttpResult>> GetCurrentUser(
         ISender sender,
         CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetCurrentUserQuery(), cancellationToken);
+=======
+    private static async Task<Results<Ok<UserResponse>, ProblemHttpResult>> GetCurrentUser(IMessageBus bus,
+                                                                                           CancellationToken cancellationToken)
+    {
+        var result = await bus.InvokeAsync<Result<UserResponse>>(
+            new GetCurrentUserQuery(),
+            cancellationToken);
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
         return result.IsSuccess
             ? TypedResults.Ok(result.Value)
             : ApiResults.Problem(result);
     }
 
+<<<<<<< HEAD
     private static async Task<Results<Ok<UserResponse>, ProblemHttpResult>> UpdateCurrentUserProfile(
         UpdateUserProfileRequest request,
         ISender sender,
         CancellationToken cancellationToken)
     {
         var result = await sender.Send(
+=======
+    private static async Task<Results<Ok<UserResponse>, ProblemHttpResult>> UpdateCurrentUserProfile(UpdateUserProfileRequest request,
+                                                                                                     IMessageBus bus,
+                                                                                                     CancellationToken cancellationToken)
+    {
+        var result = await bus.InvokeAsync<Result<UserResponse>>(
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
             new UpdateCurrentUserProfileCommand(request.FirstName, request.LastName),
             cancellationToken);
         return result.IsSuccess
@@ -67,12 +92,22 @@ internal sealed class UserEndpoints : IEndpoint
             : ApiResults.Problem(result);
     }
 
+<<<<<<< HEAD
     private static async Task<Results<Ok<UserResponse>, ProblemHttpResult>> GetById(
         Guid id,
         ISender sender,
         CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetUserByIdQuery(id), cancellationToken);
+=======
+    private static async Task<Results<Ok<UserResponse>, ProblemHttpResult>> GetById(Guid id,
+                                                                                    IMessageBus bus,
+                                                                                    CancellationToken cancellationToken)
+    {
+        var result = await bus.InvokeAsync<Result<UserResponse>>(
+            new GetUserByIdQuery(id),
+            cancellationToken);
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
         return result.IsSuccess
             ? TypedResults.Ok(result.Value)
             : ApiResults.Problem(result);

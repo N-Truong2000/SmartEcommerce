@@ -12,12 +12,11 @@ public sealed class User : BaseEntity
     public string LastName { get; private set; } = string.Empty;
     public bool IsActive { get; private set; } = true;
 
-    public static Result<User> Create(
-        string identityId,
-        string email,
-        string firstName,
-        string lastName,
-        DateTimeOffset createdAtUtc)
+    public static Result<User> Create(string identityId,
+                                      string email,
+                                      string firstName,
+                                      string lastName,
+                                      DateTimeOffset createdAtUtc)
     {
         if (string.IsNullOrWhiteSpace(identityId))
         {
@@ -38,18 +37,20 @@ public sealed class User : BaseEntity
         {
             Id = Guid.NewGuid(),
             IdentityId = identityId.Trim(),
-            Email = email.Trim().ToLowerInvariant(),
+            Email = email.NormalizeLower(),
             FirstName = firstName.Trim(),
             LastName = lastName.Trim(),
             IsActive = true,
             CreatedAtUtc = createdAtUtc
         };
 
-        user.Raise(new UserRegisteredDomainEvent(user.Id, user.IdentityId, user.Email));
+        user.Raise(new UserRegisteredDomainEvent(user.Id, user.IdentityId, user.Email, user.FirstName, user.LastName));
         return user;
     }
 
-    public Result UpdateProfile(string firstName, string lastName, DateTimeOffset updatedAtUtc)
+    public Result UpdateProfile(string firstName,
+                                string lastName,
+                                DateTimeOffset updatedAtUtc)
     {
         if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))
         {

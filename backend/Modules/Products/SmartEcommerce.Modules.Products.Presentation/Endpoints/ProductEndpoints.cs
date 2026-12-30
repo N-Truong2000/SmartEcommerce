@@ -31,6 +31,7 @@ internal sealed class ProductEndpoints : IEndpoint
             .WithSummary("Delete a product");
     }
 
+<<<<<<< HEAD
     private static async Task<Results<Ok<IReadOnlyList<ProductResponse>>, ProblemHttpResult>> GetAll(
         ISender sender,
         CancellationToken cancellationToken)
@@ -47,17 +48,45 @@ internal sealed class ProductEndpoints : IEndpoint
         CancellationToken cancellationToken)
     {
         var result = await sender.Send(new GetProductByIdQuery(id), cancellationToken);
+=======
+    private static async Task<Results<Ok<IReadOnlyList<ProductResponse>>, ProblemHttpResult>> GetAll(IMessageBus bus,
+                                                                                                      CancellationToken cancellationToken)
+    {
+        var result = await bus.InvokeAsync<Result<IReadOnlyList<ProductResponse>>>(
+            new GetProductsQuery(),
+            cancellationToken);
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
         return result.IsSuccess
             ? TypedResults.Ok(result.Value)
             : ApiResults.Problem(result);
     }
 
+<<<<<<< HEAD
     private static async Task<Results<Created<ProductResponse>, ProblemHttpResult>> Create(
         CreateProductRequest request,
         ISender sender,
         CancellationToken cancellationToken)
     {
         var result = await sender.Send(
+=======
+    private static async Task<Results<Ok<ProductResponse>, ProblemHttpResult>> GetById(Guid id,
+                                                                                       IMessageBus bus,
+                                                                                       CancellationToken cancellationToken)
+    {
+        var result = await bus.InvokeAsync<Result<ProductResponse>>(
+            new GetProductByIdQuery(id),
+            cancellationToken);
+        return result.IsSuccess
+            ? TypedResults.Ok(result.Value)
+            : ApiResults.Problem(result);
+    }
+
+    private static async Task<Results<Created<ProductResponse>, ProblemHttpResult>> Create(CreateProductRequest request,
+                                                                                           IMessageBus bus,
+                                                                                           CancellationToken cancellationToken)
+    {
+        var result = await bus.InvokeAsync<Result<ProductResponse>>(
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
             new CreateProductCommand(
                 request.Name,
                 request.Sku,
@@ -70,6 +99,7 @@ internal sealed class ProductEndpoints : IEndpoint
             : ApiResults.Problem(result);
     }
 
+<<<<<<< HEAD
     private static async Task<Results<Ok<ProductResponse>, ProblemHttpResult>> Update(
         Guid id,
         UpdateProductRequest request,
@@ -77,6 +107,14 @@ internal sealed class ProductEndpoints : IEndpoint
         CancellationToken cancellationToken)
     {
         var result = await sender.Send(
+=======
+    private static async Task<Results<Ok<ProductResponse>, ProblemHttpResult>> Update(Guid id,
+                                                                                      UpdateProductRequest request,
+                                                                                      IMessageBus bus,
+                                                                                      CancellationToken cancellationToken)
+    {
+        var result = await bus.InvokeAsync<Result<ProductResponse>>(
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
             new UpdateProductCommand(
                 id,
                 request.Name,
@@ -90,12 +128,22 @@ internal sealed class ProductEndpoints : IEndpoint
             : ApiResults.Problem(result);
     }
 
+<<<<<<< HEAD
     private static async Task<Results<NoContent, ProblemHttpResult>> Delete(
         Guid id,
         ISender sender,
         CancellationToken cancellationToken)
     {
         var result = await sender.Send(new DeleteProductCommand(id), cancellationToken);
+=======
+    private static async Task<Results<NoContent, ProblemHttpResult>> Delete(Guid id,
+                                                                            IMessageBus bus,
+                                                                            CancellationToken cancellationToken)
+    {
+        var result = await bus.InvokeAsync<Result>(
+            new DeleteProductCommand(id),
+            cancellationToken);
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
         return result.IsSuccess
             ? TypedResults.NoContent()
             : ApiResults.Problem(result);

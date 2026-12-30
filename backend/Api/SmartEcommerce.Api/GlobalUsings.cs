@@ -1,6 +1,7 @@
 global using Asp.Versioning.ApiExplorer;
 global using Asp.Versioning;
 global using Hangfire;
+global using JasperFx.CodeGeneration.Model;
 global using Microsoft.AspNetCore.Authentication.JwtBearer;
 global using Microsoft.AspNetCore.Http.HttpResults;
 global using Microsoft.AspNetCore.OpenApi;
@@ -19,3 +20,6 @@ global using SmartEcommerce.Modules.Products.Infrastructure.Persistence;
 global using SmartEcommerce.Modules.Products.Infrastructure;
 global using SmartEcommerce.Modules.Users.Infrastructure.Persistence;
 global using SmartEcommerce.Modules.Users.Infrastructure;
+global using Wolverine.EntityFrameworkCore;
+global using Wolverine.Postgresql;
+global using Wolverine;

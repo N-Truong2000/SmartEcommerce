@@ -1,6 +1,7 @@
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
+builder.AddWolverineMessaging();
 
 builder.Services
     .AddApplicationModules(builder.Configuration)

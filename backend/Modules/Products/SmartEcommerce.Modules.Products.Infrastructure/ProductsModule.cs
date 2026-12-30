@@ -2,9 +2,8 @@ namespace SmartEcommerce.Modules.Products.Infrastructure;
 
 public static class ProductsModule
 {
-    public static IServiceCollection AddProductsModule(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    public static IServiceCollection AddProductsModule(this IServiceCollection services,
+                                                       IConfiguration configuration)
     {
         services.AddProductsApplication();
         services.AddEndpoints(Presentation.AssemblyReference.Assembly);
@@ -14,14 +13,12 @@ public static class ProductsModule
 
         if (!string.IsNullOrWhiteSpace(postgresConnection))
         {
-            services.AddDbContext<ProductsDbContext>(options =>
+            services.AddDbContextWithWolverineIntegration<ProductsDbContext>(options =>
                 options.UseNpgsql(postgresConnection, npgsql =>
                     npgsql.MigrationsHistoryTable(HistoryRepository.DefaultTableName, Schemas.Products)));
         }
 
-        services.AddScoped<IProductsDbContext>(sp =>
-            sp.GetRequiredService<ProductsDbContext>());
-
+        services.AddScoped<IProductsDbContext, WolverineProductsDbContext>();
         services.AddScoped<IProductsModuleApi, ProductsModuleApi>();
 
         return services;

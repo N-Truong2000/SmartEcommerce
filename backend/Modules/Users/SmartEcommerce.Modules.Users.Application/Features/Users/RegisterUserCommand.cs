@@ -1,5 +1,6 @@
 namespace SmartEcommerce.Modules.Users.Application.Features.Users;
 
+<<<<<<< HEAD
 public sealed record RegisterUserCommand(
     string Email,
     string Password,
@@ -17,6 +18,21 @@ public sealed class RegisterUserCommandHandler(
         CancellationToken cancellationToken)
     {
         var normalizedEmail = request.Email.Trim().ToLowerInvariant();
+=======
+public sealed record RegisterUserCommand(string Email,
+                                         string Password,
+                                         string FirstName,
+                                         string LastName) : ICommand<UserResponse>;
+
+public sealed class RegisterUserCommandHandler(IUsersDbContext dbContext,
+                                               IIdentityProviderService identityProviderService,
+                                               IDateTimeProvider dateTimeProvider) : ICommandHandler<RegisterUserCommand, UserResponse>
+{
+    public async Task<Result<UserResponse>> Handle(RegisterUserCommand request,
+                                                   CancellationToken cancellationToken)
+    {
+        var normalizedEmail = request.Email.NormalizeLower();
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
         var emailExists = await dbContext.Users
             .AsNoTracking()
             .AnyAsync(u => u.Email == normalizedEmail, cancellationToken);
@@ -55,6 +71,7 @@ public sealed class RegisterUserCommandHandler(
         dbContext.Users.Add(user);
         await dbContext.SaveChangesAsync(cancellationToken);
 
+<<<<<<< HEAD
         await eventBus.PublishAsync(
             new UserRegisteredIntegrationEvent(
                 user.Id,
@@ -64,6 +81,8 @@ public sealed class RegisterUserCommandHandler(
                 user.LastName),
             cancellationToken);
 
+=======
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
         return user.ToResponse([]);
     }
 }

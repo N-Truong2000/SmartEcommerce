@@ -2,9 +2,8 @@ namespace SmartEcommerce.Common.Infrastructure.Auth;
 
 public static class AuthenticationExtensions
 {
-    public static IServiceCollection AddKeycloakAuthentication(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    public static IServiceCollection AddKeycloakAuthentication(this IServiceCollection services,
+                                                               IConfiguration configuration)
     {
         var keycloakSection = configuration.GetSection(KeycloakOptions.SectionName);
         services.Configure<KeycloakOptions>(keycloakSection);

@@ -2,9 +2,8 @@ namespace SmartEcommerce.Modules.Users.Infrastructure.Persistence;
 
 public static class UsersDatabaseInitializer
 {
-    public static async Task InitializeUsersDatabaseAsync(
-        this IServiceProvider services,
-        CancellationToken cancellationToken = default)
+    public static async Task InitializeUsersDatabaseAsync(this IServiceProvider services,
+                                                          CancellationToken cancellationToken = default)
     {
         using var scope = services.CreateScope();
         var dbContext = scope.ServiceProvider.GetService<UsersDbContext>();

@@ -2,10 +2,9 @@ namespace SmartEcommerce.AppHost.Extensions;
 
 internal static class WebFrontendExtensions
 {
-    public static IDistributedApplicationBuilder AddWebFrontend(
-        this IDistributedApplicationBuilder builder,
-        IResourceBuilder<DotnetProjectResource> apiService,
-        IResourceBuilder<DotnetProjectResource> cms)
+    public static IDistributedApplicationBuilder AddWebFrontend(this IDistributedApplicationBuilder builder,
+                                                                IResourceBuilder<DotnetProjectResource> apiService,
+                                                                IResourceBuilder<DotnetProjectResource> cms)
     {
         builder.AddJavaScriptApp("webfrontend", "../../../frontend/SmartEcommerce.Web", "start")
             .WithNpm(install: true)

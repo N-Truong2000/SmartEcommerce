@@ -1,15 +1,13 @@
 namespace SmartEcommerce.Modules.Auth.Infrastructure.Identity;
 
-internal sealed class KeycloakAuthIdentityProvider(
-    KeycloakAuthClient keycloakAuthClient,
-    IOptions<KeycloakOptions> options,
-    ILogger<KeycloakAuthIdentityProvider> logger) : IAuthIdentityProvider
+internal sealed class KeycloakAuthIdentityProvider(KeycloakAuthClient keycloakAuthClient,
+                                                   IOptions<KeycloakOptions> options,
+                                                   ILogger<KeycloakAuthIdentityProvider> logger) : IAuthIdentityProvider
 {
     private readonly KeycloakOptions _options = options.Value;
 
-    public async Task<Result<AuthTokenModel>> LoginAsync(
-        AuthLoginModel credentials,
-        CancellationToken cancellationToken = default)
+    public async Task<Result<AuthTokenModel>> LoginAsync(AuthLoginModel credentials,
+                                                         CancellationToken cancellationToken = default)
     {
         if (!HasClientCredentials())
         {
@@ -33,9 +31,8 @@ internal sealed class KeycloakAuthIdentityProvider(
         }
     }
 
-    public async Task<Result> LogoutAsync(
-        string refreshToken,
-        CancellationToken cancellationToken = default)
+    public async Task<Result> LogoutAsync(string refreshToken,
+                                          CancellationToken cancellationToken = default)
     {
         if (!HasClientCredentials())
         {

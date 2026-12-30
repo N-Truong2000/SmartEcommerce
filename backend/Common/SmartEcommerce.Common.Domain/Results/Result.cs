@@ -2,7 +2,8 @@ namespace SmartEcommerce.Common.Domain.Results;
 
 public class Result
 {
-    protected Result(bool isSuccess, Error error)
+    protected Result(bool isSuccess,
+                     Error error)
     {
         if (isSuccess && error != Error.None ||
             !isSuccess && error == Error.None)
@@ -29,7 +30,9 @@ public sealed class Result<TValue> : Result
 {
     private readonly TValue? _value;
 
-    internal Result(TValue? value, bool isSuccess, Error error)
+    internal Result(TValue? value,
+                    bool isSuccess,
+                    Error error)
         : base(isSuccess, error)
     {
         _value = value;

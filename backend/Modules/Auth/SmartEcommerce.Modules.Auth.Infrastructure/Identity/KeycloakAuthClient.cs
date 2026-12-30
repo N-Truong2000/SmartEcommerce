@@ -1,14 +1,12 @@
 namespace SmartEcommerce.Modules.Auth.Infrastructure.Identity;
 
-internal sealed class KeycloakAuthClient(
-    HttpClient httpClient,
-    IOptions<KeycloakOptions> options)
+internal sealed class KeycloakAuthClient(HttpClient httpClient,
+                                         IOptions<KeycloakOptions> options)
 {
     private readonly KeycloakOptions _options = options.Value;
 
-    public async Task<Result<AuthTokenModel>> LoginAsync(
-        AuthLoginModel credentials,
-        CancellationToken cancellationToken = default)
+    public async Task<Result<AuthTokenModel>> LoginAsync(AuthLoginModel credentials,
+                                                         CancellationToken cancellationToken = default)
     {
         var tokenUrl = _options.ResolveTokenUrl();
         if (string.IsNullOrWhiteSpace(tokenUrl))
@@ -70,9 +68,8 @@ internal sealed class KeycloakAuthClient(
             tokenResponse.TokenType);
     }
 
-    public async Task<Result> LogoutAsync(
-        string refreshToken,
-        CancellationToken cancellationToken = default)
+    public async Task<Result> LogoutAsync(string refreshToken,
+                                          CancellationToken cancellationToken = default)
     {
         var logoutUrl = _options.ResolveLogoutUrl();
         if (string.IsNullOrWhiteSpace(logoutUrl))
@@ -103,9 +100,8 @@ internal sealed class KeycloakAuthClient(
         return Result.Success();
     }
 
-    private static async Task<KeycloakErrorResponse?> TryReadErrorAsync(
-        HttpResponseMessage response,
-        CancellationToken cancellationToken)
+    private static async Task<KeycloakErrorResponse?> TryReadErrorAsync(HttpResponseMessage response,
+                                                                        CancellationToken cancellationToken)
     {
         try
         {

@@ -2,9 +2,8 @@ namespace SmartEcommerce.Common.Presentation.Endpoints;
 
 public static class EndpointExtensions
 {
-    public static IServiceCollection AddEndpoints(
-        this IServiceCollection services,
-        params Assembly[] assemblies)
+    public static IServiceCollection AddEndpoints(this IServiceCollection services,
+                                                  params Assembly[] assemblies)
     {
         var serviceDescriptors = assemblies
             .SelectMany(assembly => assembly.DefinedTypes)
@@ -18,9 +17,8 @@ public static class EndpointExtensions
         return services;
     }
 
-    public static IApplicationBuilder MapEndpoints(
-        this WebApplication app,
-        RouteGroupBuilder? routeGroupBuilder = null)
+    public static IApplicationBuilder MapEndpoints(this WebApplication app,
+                                                   RouteGroupBuilder? routeGroupBuilder = null)
     {
         IEnumerable<IEndpoint> endpoints = app.Services.GetRequiredService<IEnumerable<IEndpoint>>();
         IEndpointRouteBuilder builder = routeGroupBuilder is null ? app : routeGroupBuilder;

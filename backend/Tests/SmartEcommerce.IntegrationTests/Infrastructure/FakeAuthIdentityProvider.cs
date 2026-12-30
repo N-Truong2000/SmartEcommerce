@@ -4,9 +4,8 @@ public sealed class FakeAuthIdentityProvider : IAuthIdentityProvider
 {
     private readonly ConcurrentDictionary<string, string> _activeRefreshTokens = new();
 
-    public Task<Result<AuthTokenModel>> LoginAsync(
-        AuthLoginModel credentials,
-        CancellationToken cancellationToken = default)
+    public Task<Result<AuthTokenModel>> LoginAsync(AuthLoginModel credentials,
+                                                   CancellationToken cancellationToken = default)
     {
         if (credentials.Email != "valid@example.com" || credentials.Password != "StrongPass123!")
         {
@@ -25,9 +24,8 @@ public sealed class FakeAuthIdentityProvider : IAuthIdentityProvider
             TokenType: "Bearer")));
     }
 
-    public Task<Result> LogoutAsync(
-        string refreshToken,
-        CancellationToken cancellationToken = default)
+    public Task<Result> LogoutAsync(string refreshToken,
+                                    CancellationToken cancellationToken = default)
     {
         _activeRefreshTokens.TryRemove(refreshToken, out _);
         return Task.FromResult(Result.Success());

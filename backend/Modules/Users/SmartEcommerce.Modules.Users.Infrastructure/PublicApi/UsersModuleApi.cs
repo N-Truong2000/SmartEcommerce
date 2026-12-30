@@ -2,7 +2,8 @@ namespace SmartEcommerce.Modules.Users.Infrastructure.PublicApi;
 
 internal sealed class UsersModuleApi(IUsersDbContext dbContext) : IUsersModuleApi
 {
-    public async Task<UserContract?> GetUserByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<UserContract?> GetUserByIdAsync(Guid id,
+                                                      CancellationToken cancellationToken = default)
     {
         return await dbContext.Users
             .AsNoTracking()
@@ -17,9 +18,8 @@ internal sealed class UsersModuleApi(IUsersDbContext dbContext) : IUsersModuleAp
             .FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<UserContract?> GetUserByIdentityIdAsync(
-        string identityId,
-        CancellationToken cancellationToken = default)
+    public async Task<UserContract?> GetUserByIdentityIdAsync(string identityId,
+                                                              CancellationToken cancellationToken = default)
     {
         return await dbContext.Users
             .AsNoTracking()
@@ -34,11 +34,10 @@ internal sealed class UsersModuleApi(IUsersDbContext dbContext) : IUsersModuleAp
             .FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<UserContract?> GetUserByEmailAsync(
-        string email,
-        CancellationToken cancellationToken = default)
+    public async Task<UserContract?> GetUserByEmailAsync(string email,
+                                                         CancellationToken cancellationToken = default)
     {
-        var normalizedEmail = email.Trim().ToLowerInvariant();
+        var normalizedEmail = email.NormalizeLower();
         return await dbContext.Users
             .AsNoTracking()
             .Where(u => u.Email == normalizedEmail)

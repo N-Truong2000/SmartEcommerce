@@ -1,8 +1,7 @@
 namespace SmartEcommerce.AppHost.Extensions;
 
-internal sealed record SqlServerResources(
-    IResourceBuilder<SqlServerServerResource> Server,
-    IResourceBuilder<SqlServerDatabaseResource> UmbracoDb);
+internal sealed record SqlServerResources(IResourceBuilder<SqlServerServerResource> Server,
+                                          IResourceBuilder<SqlServerDatabaseResource> UmbracoDb);
 
 internal static class SqlServerExtensions
 {

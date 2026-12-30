@@ -4,9 +4,8 @@ public sealed class FakeIdentityProviderService : IIdentityProviderService
 {
     private readonly ConcurrentDictionary<string, string> _registeredByEmail = new(StringComparer.OrdinalIgnoreCase);
 
-    public Task<Result<string>> RegisterUserAsync(
-        IdentityRegistrationModel user,
-        CancellationToken cancellationToken = default)
+    public Task<Result<string>> RegisterUserAsync(IdentityRegistrationModel user,
+                                                  CancellationToken cancellationToken = default)
     {
         var identityId = $"kc-{Guid.NewGuid():N}";
         if (!_registeredByEmail.TryAdd(user.Email, identityId))

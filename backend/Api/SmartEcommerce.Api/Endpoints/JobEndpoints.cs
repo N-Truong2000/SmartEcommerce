@@ -13,9 +13,8 @@ internal sealed class JobEndpoints : IEndpoint
             .WithSummary("Enqueue a sample Hangfire background job");
     }
 
-    private static Ok<object> EnqueueSampleJob(
-        IBackgroundJobClient backgroundJobClient,
-        string message = "Hello from Hangfire!")
+    private static Ok<object> EnqueueSampleJob(IBackgroundJobClient backgroundJobClient,
+                                               string message = "Hello from Hangfire!")
     {
         var jobId = backgroundJobClient.Enqueue<ISampleBackgroundJob>(job => job.ExecuteAsync(message));
         return TypedResults.Ok<object>(new { JobId = jobId, Message = message });

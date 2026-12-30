@@ -2,12 +2,11 @@ namespace SmartEcommerce.Common.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddCommonInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    public static IServiceCollection AddCommonInfrastructure(this IServiceCollection services,
+                                                             IConfiguration configuration)
     {
         services.AddSingleton<IDateTimeProvider, DateTimeProvider>();
-        services.AddSingleton<IEventBus, InMemoryEventBus>();
+        services.AddScoped<IEventBus, WolverineEventBus>();
 
         // Redis distributed cache (fallback to in-memory cache when Redis is not configured)
         var redisConnection = configuration.GetConnectionString("redis");

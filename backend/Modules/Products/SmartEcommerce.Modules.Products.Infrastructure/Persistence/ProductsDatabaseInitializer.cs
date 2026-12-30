@@ -2,9 +2,8 @@ namespace SmartEcommerce.Modules.Products.Infrastructure.Persistence;
 
 public static class ProductsDatabaseInitializer
 {
-    public static async Task InitializeProductsDatabaseAsync(
-        this IServiceProvider services,
-        CancellationToken cancellationToken = default)
+    public static async Task InitializeProductsDatabaseAsync(this IServiceProvider services,
+                                                             CancellationToken cancellationToken = default)
     {
         using var scope = services.CreateScope();
         var dbContext = scope.ServiceProvider.GetService<ProductsDbContext>();

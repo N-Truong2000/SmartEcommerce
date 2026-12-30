@@ -5,9 +5,8 @@ internal sealed class KeycloakAuthDelegatingHandler(IOptions<KeycloakOptions> op
 {
     private readonly KeycloakOptions _options = options.Value;
 
-    protected override async Task<HttpResponseMessage> SendAsync(
-        HttpRequestMessage request,
-        CancellationToken cancellationToken)
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
+                                                                 CancellationToken cancellationToken)
     {
         var accessToken = await GetAccessTokenAsync(cancellationToken);
 

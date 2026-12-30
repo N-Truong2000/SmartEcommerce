@@ -31,12 +31,18 @@
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
     <PackageVersion Include="MediatR" Version="12.5.0" />
 
+    <!-- CQRS, Messaging & Outbox (WolverineFx) -->
+    <PackageVersion Include="WolverineFx" Version="7.4.3" />
+    <PackageVersion Include="WolverineFx.EntityFrameworkCore" Version="7.4.2" />
+    <PackageVersion Include="WolverineFx.Postgresql" Version="7.4.3" />
+    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="7.4.3" />
+
     <!-- OpenAPI UI (Scalar) -->
     <PackageVersion Include="Scalar.AspNetCore" Version="3.6.0" />
 
     <!-- Persistence (PostgreSQL / EF Core) -->
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.4" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.4" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
 
     <!-- Background Jobs (Hangfire) -->

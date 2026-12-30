@@ -12,15 +12,22 @@ public sealed class ProductHandlerTests
     }
 
     [Fact]
+<<<<<<< HEAD
     public async Task CreateProductCommandHandler_ShouldPersistProductAndPublishIntegrationEvent()
+=======
+    public async Task CreateProductCommandHandler_ShouldPersistProductAndRaiseDomainEvent()
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
     {
         await using var dbContext = CreateDbContext();
         var cacheService = Substitute.For<ICacheService>();
-        var eventBus = Substitute.For<IEventBus>();
         var clock = Substitute.For<IDateTimeProvider>();
         clock.UtcNow.Returns(DateTimeOffset.UtcNow);
 
+<<<<<<< HEAD
         var handler = new CreateProductCommandHandler(dbContext, cacheService, eventBus, clock);
+=======
+        var handler = new CreateProductCommandHandler(dbContext, cacheService, clock);
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
         var command = new CreateProductCommand("Mechanical Keyboard", "kb-01", "75% layout", 120m, 15);
 
         var result = await handler.Handle(command, CancellationToken.None);
@@ -28,9 +35,11 @@ public sealed class ProductHandlerTests
         Assert.True(result.IsSuccess);
         Assert.Equal("KB-01", result.Value.Sku);
         Assert.Equal(1, await dbContext.Products.CountAsync());
-        await eventBus.Received(1).PublishAsync(
-            Arg.Is<ProductCreatedIntegrationEvent>(e => e.Sku == "KB-01" && e.ProductId == result.Value.Id),
-            Arg.Any<CancellationToken>());
+
+        var persisted = await dbContext.Products.SingleAsync();
+        Assert.Single(persisted.DomainEvents);
+        var domainEvent = Assert.IsType<ProductCreatedDomainEvent>(persisted.DomainEvents.First());
+        Assert.Equal("KB-01", domainEvent.Sku);
     }
 
     [Fact]
@@ -38,11 +47,14 @@ public sealed class ProductHandlerTests
     {
         await using var dbContext = CreateDbContext();
         var cacheService = Substitute.For<ICacheService>();
-        var eventBus = Substitute.For<IEventBus>();
         var clock = Substitute.For<IDateTimeProvider>();
         clock.UtcNow.Returns(DateTimeOffset.UtcNow);
 
+<<<<<<< HEAD
         var handler = new CreateProductCommandHandler(dbContext, cacheService, eventBus, clock);
+=======
+        var handler = new CreateProductCommandHandler(dbContext, cacheService, clock);
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
         var command = new CreateProductCommand("Mouse", "MS-01", null, 50m, 5);
 
         var first = await handler.Handle(command, CancellationToken.None);

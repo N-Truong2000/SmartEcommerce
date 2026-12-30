@@ -2,9 +2,14 @@ namespace SmartEcommerce.Api.Extensions;
 
 internal static class OpenApiExtensions
 {
+<<<<<<< HEAD
     public static IServiceCollection AddOpenApiAndScalar(
         this IServiceCollection services,
         IConfiguration configuration)
+=======
+    public static IServiceCollection AddOpenApiAndScalar(this IServiceCollection services,
+                                                         IConfiguration configuration)
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
     {
         var apiVersions = configuration.GetConfiguredApiVersions();
 

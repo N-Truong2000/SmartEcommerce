@@ -2,7 +2,8 @@ namespace SmartEcommerce.Modules.Products.Infrastructure.PublicApi;
 
 internal sealed class ProductsModuleApi(IProductsDbContext dbContext) : IProductsModuleApi
 {
-    public async Task<ProductContract?> GetProductByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    public async Task<ProductContract?> GetProductByIdAsync(Guid id,
+                                                            CancellationToken cancellationToken = default)
     {
         return await dbContext.Products
             .AsNoTracking()

@@ -12,7 +12,11 @@ public sealed class UserHandlerTests
     }
 
     [Fact]
+<<<<<<< HEAD
     public async Task RegisterUserCommandHandler_ShouldProvisionInKeycloakAndPersistLocally()
+=======
+    public async Task RegisterUserCommandHandler_ShouldProvisionInKeycloakAndRaiseDomainEvent()
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
     {
         await using var dbContext = CreateDbContext();
         var identityProvider = Substitute.For<IIdentityProviderService>();
@@ -20,11 +24,18 @@ public sealed class UserHandlerTests
             .RegisterUserAsync(Arg.Any<IdentityRegistrationModel>(), Arg.Any<CancellationToken>())
             .Returns(Result.Success("kc-user-001"));
 
+<<<<<<< HEAD
         var eventBus = Substitute.For<IEventBus>();
         var clock = Substitute.For<IDateTimeProvider>();
         clock.UtcNow.Returns(DateTimeOffset.UtcNow);
 
         var handler = new RegisterUserCommandHandler(dbContext, identityProvider, eventBus, clock);
+=======
+        var clock = Substitute.For<IDateTimeProvider>();
+        clock.UtcNow.Returns(DateTimeOffset.UtcNow);
+
+        var handler = new RegisterUserCommandHandler(dbContext, identityProvider, clock);
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
         var command = new RegisterUserCommand("buyer@example.com", "StrongPass123!", "Minh", "Nguyen");
 
         var result = await handler.Handle(command, CancellationToken.None);
@@ -33,13 +44,19 @@ public sealed class UserHandlerTests
         Assert.Equal("kc-user-001", result.Value.IdentityId);
         Assert.Equal("buyer@example.com", result.Value.Email);
         Assert.Equal(1, await dbContext.Users.CountAsync());
-        await eventBus.Received(1).PublishAsync(
-            Arg.Is<UserRegisteredIntegrationEvent>(e => e.IdentityId == "kc-user-001"),
-            Arg.Any<CancellationToken>());
+
+        var persisted = await dbContext.Users.SingleAsync();
+        Assert.Single(persisted.DomainEvents);
+        var domainEvent = Assert.IsType<UserRegisteredDomainEvent>(persisted.DomainEvents.First());
+        Assert.Equal("kc-user-001", domainEvent.IdentityId);
     }
 
     [Fact]
+<<<<<<< HEAD
     public async Task GetCurrentUserQueryHandler_ShouldAutoSyncUserFromKeycloakClaims()
+=======
+    public async Task GetCurrentUserQueryHandler_ShouldAutoSyncUserFromKeycloakClaimsAndRaiseDomainEvent()
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
     {
         await using var dbContext = CreateDbContext();
         var currentUser = Substitute.For<ICurrentUser>();
@@ -50,11 +67,18 @@ public sealed class UserHandlerTests
         currentUser.LastName.Returns("Le");
         currentUser.Roles.Returns(["customer", "admin"]);
 
+<<<<<<< HEAD
         var eventBus = Substitute.For<IEventBus>();
         var clock = Substitute.For<IDateTimeProvider>();
         clock.UtcNow.Returns(DateTimeOffset.UtcNow);
 
         var handler = new GetCurrentUserQueryHandler(dbContext, currentUser, eventBus, clock);
+=======
+        var clock = Substitute.For<IDateTimeProvider>();
+        clock.UtcNow.Returns(DateTimeOffset.UtcNow);
+
+        var handler = new GetCurrentUserQueryHandler(dbContext, currentUser, clock);
+>>>>>>> 08fdb18 (feat: Implement CQRS + outbox pattern whith  WolverineFx)
 
         var result = await handler.Handle(new GetCurrentUserQuery(), CancellationToken.None);
 
@@ -63,5 +87,9 @@ public sealed class UserHandlerTests
         Assert.Equal("sso@example.com", result.Value.Email);
         Assert.Contains("admin", result.Value.Roles);
         Assert.Equal(1, await dbContext.Users.CountAsync());
+
+        var persisted = await dbContext.Users.SingleAsync();
+        Assert.Single(persisted.DomainEvents);
+        Assert.IsType<UserRegisteredDomainEvent>(persisted.DomainEvents.First());
     }
 }

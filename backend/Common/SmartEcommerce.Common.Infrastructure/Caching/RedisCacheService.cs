@@ -4,7 +4,8 @@ internal sealed class RedisCacheService(IDistributedCache cache) : ICacheService
 {
     private static readonly JsonSerializerOptions SerializerOptions = new(JsonSerializerDefaults.Web);
 
-    public async Task<T?> GetAsync<T>(string key, CancellationToken cancellationToken = default)
+    public async Task<T?> GetAsync<T>(string key,
+                                      CancellationToken cancellationToken = default)
     {
         var payload = await cache.GetStringAsync(key, cancellationToken);
         return string.IsNullOrEmpty(payload)
@@ -12,11 +13,10 @@ internal sealed class RedisCacheService(IDistributedCache cache) : ICacheService
             : JsonSerializer.Deserialize<T>(payload, SerializerOptions);
     }
 
-    public async Task SetAsync<T>(
-        string key,
-        T value,
-        TimeSpan? absoluteExpiration = null,
-        CancellationToken cancellationToken = default)
+    public async Task SetAsync<T>(string key,
+                                  T value,
+                                  TimeSpan? absoluteExpiration = null,
+                                  CancellationToken cancellationToken = default)
     {
         var options = new DistributedCacheEntryOptions
         {
@@ -27,6 +27,7 @@ internal sealed class RedisCacheService(IDistributedCache cache) : ICacheService
         await cache.SetStringAsync(key, payload, options, cancellationToken);
     }
 
-    public Task RemoveAsync(string key, CancellationToken cancellationToken = default)
+    public Task RemoveAsync(string key,
+                            CancellationToken cancellationToken = default)
         => cache.RemoveAsync(key, cancellationToken);
 }
