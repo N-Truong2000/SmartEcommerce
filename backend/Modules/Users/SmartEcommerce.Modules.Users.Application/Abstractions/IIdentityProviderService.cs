@@ -1,5 +1,3 @@
-using SmartEcommerce.Common.Domain.Results;
-
 namespace SmartEcommerce.Modules.Users.Application.Abstractions;
 
 public sealed record IdentityRegistrationModel(

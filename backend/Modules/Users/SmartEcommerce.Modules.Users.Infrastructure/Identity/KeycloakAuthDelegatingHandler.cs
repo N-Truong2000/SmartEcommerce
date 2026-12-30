@@ -1,8 +1,3 @@
-using System.Net.Http.Headers;
-using System.Net.Http.Json;
-using Microsoft.Extensions.Options;
-using SmartEcommerce.Common.Infrastructure.Auth;
-
 namespace SmartEcommerce.Modules.Users.Infrastructure.Identity;
 
 internal sealed class KeycloakAuthDelegatingHandler(IOptions<KeycloakOptions> options)

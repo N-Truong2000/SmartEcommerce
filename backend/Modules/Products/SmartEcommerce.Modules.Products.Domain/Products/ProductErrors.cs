@@ -1,5 +1,3 @@
-using SmartEcommerce.Common.Domain.Results;
-
 namespace SmartEcommerce.Modules.Products.Domain.Products;
 
 public static class ProductErrors

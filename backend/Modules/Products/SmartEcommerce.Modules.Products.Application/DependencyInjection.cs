@@ -1,7 +1,3 @@
-using FluentValidation;
-using Microsoft.Extensions.DependencyInjection;
-using SmartEcommerce.Modules.Products.Application.Features.Products;
-
 namespace SmartEcommerce.Modules.Products.Application;
 
 public static class DependencyInjection

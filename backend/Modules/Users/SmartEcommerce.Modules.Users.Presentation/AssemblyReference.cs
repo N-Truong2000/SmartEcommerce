@@ -1,5 +1,3 @@
-using System.Reflection;
-
 namespace SmartEcommerce.Modules.Users.Presentation;
 
 public static class AssemblyReference

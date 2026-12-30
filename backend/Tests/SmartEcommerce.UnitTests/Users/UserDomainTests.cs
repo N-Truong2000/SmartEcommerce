@@ -1,6 +1,3 @@
-using SmartEcommerce.Modules.Users.Domain.Users;
-using Xunit;
-
 namespace SmartEcommerce.UnitTests.Users;
 
 public sealed class UserDomainTests

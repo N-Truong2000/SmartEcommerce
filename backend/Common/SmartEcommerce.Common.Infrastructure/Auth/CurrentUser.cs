@@ -1,6 +1,3 @@
-using Microsoft.AspNetCore.Http;
-using SmartEcommerce.Common.Application.Auth;
-
 namespace SmartEcommerce.Common.Infrastructure.Auth;
 
 internal sealed class CurrentUser(IHttpContextAccessor httpContextAccessor) : ICurrentUser

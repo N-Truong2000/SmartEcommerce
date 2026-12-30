@@ -1,14 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using NSubstitute;
-using SmartEcommerce.Common.Application.Caching;
-using SmartEcommerce.Common.Application.Clock;
-using SmartEcommerce.Common.Application.EventBus;
-using SmartEcommerce.Common.Domain.Results;
-using SmartEcommerce.Modules.Products.Application.Features.Products;
-using SmartEcommerce.Modules.Products.Contracts.Events;
-using SmartEcommerce.Modules.Products.Infrastructure.Persistence;
-using Xunit;
-
 namespace SmartEcommerce.UnitTests.Products;
 
 public sealed class ProductServiceTests

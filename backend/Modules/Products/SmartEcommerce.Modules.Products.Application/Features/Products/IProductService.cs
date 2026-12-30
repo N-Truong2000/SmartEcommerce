@@ -1,5 +1,3 @@
-using SmartEcommerce.Common.Domain.Results;
-
 namespace SmartEcommerce.Modules.Products.Application.Features.Products;
 
 public interface IProductService

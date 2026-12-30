@@ -1,7 +1,3 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.OpenApi;
-using Microsoft.OpenApi;
-
 namespace SmartEcommerce.Api.OpenApi;
 
 internal sealed class BearerSecuritySchemeTransformer : IOpenApiDocumentTransformer

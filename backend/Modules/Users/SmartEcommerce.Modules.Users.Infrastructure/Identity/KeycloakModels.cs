@@ -1,5 +1,3 @@
-using System.Text.Json.Serialization;
-
 namespace SmartEcommerce.Modules.Users.Infrastructure.Identity;
 
 internal sealed record UserRepresentation(

@@ -1,6 +1,3 @@
-using SmartEcommerce.Common.Domain.Entities;
-using SmartEcommerce.Common.Domain.Results;
-
 namespace SmartEcommerce.Modules.Products.Domain.Products;
 
 public sealed class Product : BaseEntity

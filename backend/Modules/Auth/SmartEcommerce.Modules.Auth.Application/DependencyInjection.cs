@@ -1,7 +1,3 @@
-using FluentValidation;
-using Microsoft.Extensions.DependencyInjection;
-using SmartEcommerce.Modules.Auth.Application.Features.Authentication;
-
 namespace SmartEcommerce.Modules.Auth.Application;
 
 public static class DependencyInjection

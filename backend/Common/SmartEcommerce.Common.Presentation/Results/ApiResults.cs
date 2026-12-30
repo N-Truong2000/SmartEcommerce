@@ -1,7 +1,3 @@
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
-using SmartEcommerce.Common.Domain.Results;
-
 namespace SmartEcommerce.Common.Presentation.Results;
 
 public static class ApiResults

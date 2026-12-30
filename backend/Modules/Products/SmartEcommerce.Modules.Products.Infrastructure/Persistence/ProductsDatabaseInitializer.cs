@@ -1,8 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using SmartEcommerce.Modules.Products.Domain.Products;
-
 namespace SmartEcommerce.Modules.Products.Infrastructure.Persistence;
 
 public static class ProductsDatabaseInitializer

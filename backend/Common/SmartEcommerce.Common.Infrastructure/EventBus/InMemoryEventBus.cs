@@ -1,7 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using SmartEcommerce.Common.Application.EventBus;
-
 namespace SmartEcommerce.Common.Infrastructure.EventBus;
 
 internal sealed class InMemoryEventBus(

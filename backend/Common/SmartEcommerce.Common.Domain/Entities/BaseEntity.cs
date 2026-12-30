@@ -1,5 +1,3 @@
-using SmartEcommerce.Common.Domain.Events;
-
 namespace SmartEcommerce.Common.Domain.Entities;
 
 public abstract class BaseEntity

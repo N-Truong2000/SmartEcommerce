@@ -1,11 +1,3 @@
-using System.Reflection;
-using NetArchTest.Rules;
-using SmartEcommerce.Modules.Users.Application.Features.Users;
-using SmartEcommerce.Modules.Users.Contracts;
-using SmartEcommerce.Modules.Users.Domain.Users;
-using SmartEcommerce.Modules.Users.Infrastructure;
-using Xunit;
-
 namespace SmartEcommerce.ArchitectureTests.Layers;
 
 public sealed class UsersLayerTests

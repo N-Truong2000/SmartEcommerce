@@ -1,15 +1,3 @@
-using Hangfire;
-using Scalar.AspNetCore;
-using SmartEcommerce.Api.OpenApi;
-using SmartEcommerce.Common.Application;
-using SmartEcommerce.Common.Infrastructure;
-using SmartEcommerce.Common.Presentation.Endpoints;
-using SmartEcommerce.Modules.Auth.Infrastructure;
-using SmartEcommerce.Modules.Products.Infrastructure;
-using SmartEcommerce.Modules.Products.Infrastructure.Persistence;
-using SmartEcommerce.Modules.Users.Infrastructure;
-using SmartEcommerce.Modules.Users.Infrastructure.Persistence;
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Aspire defaults: OpenTelemetry, health checks, service discovery, resilience
@@ -27,12 +15,32 @@ builder.Services.AddUsersModule(builder.Configuration);
 // Host-level endpoints
 builder.Services.AddEndpoints(typeof(Program).Assembly);
 
+// API Versioning (configured via IConfigureOptions)
+builder.Services.ConfigureOptions<ConfigureApiVersioningOptions>();
+builder.Services.ConfigureOptions<ConfigureApiExplorerOptions>();
+builder.Services.AddApiVersioning().AddApiExplorer();
+
+var apiVersions = builder.Configuration.GetSection("ApiVersions").Get<string[]>() ?? ["v1", "v2"];
+
 // Problem details & OpenAPI (Scalar)
 builder.Services.AddProblemDetails();
-builder.Services.AddOpenApi(options =>
+builder.Services
+    .AddOptions<ScalarOptions>()
+    .BindConfiguration("Scalar")
+    .PostConfigure(options => options.AddDocuments(apiVersions))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+foreach (var version in apiVersions)
 {
-    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
-});
+    var documentName = version;
+    builder.Services.AddOpenApi(documentName, options =>
+    {
+        options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
+        options.ShouldInclude = description =>
+            string.Equals(description.GroupName, documentName, StringComparison.OrdinalIgnoreCase);
+    });
+}
 
 var app = builder.Build();
 
@@ -44,12 +52,7 @@ if (app.Environment.IsDevelopment())
     await app.Services.InitializeUsersDatabaseAsync();
 
     app.MapOpenApi();
-    app.MapScalarApiReference(options =>
-    {
-        options
-            .WithTitle("SmartEcommerce API")
-            .AddPreferredSecuritySchemes("Bearer");
-    });
+    app.MapScalarApiReference();
 }
 
 app.UseAuthentication();
@@ -68,15 +71,28 @@ if (!string.IsNullOrWhiteSpace(hangfireConnection))
 app.MapGet("/", () => Results.Ok(new
 {
     Service = "SmartEcommerce.Api",
-    Docs = "/scalar",
+    Docs = "/scalar/v1",
     OpenApi = "/openapi/v1.json",
+    Versions = apiVersions,
     Hangfire = "/hangfire",
     Modules = new[] { "Auth", "Products", "Users" }
 }))
 .WithTags("Meta")
 .WithName("GetApiInfo");
 
-app.MapEndpoints();
+var apiVersionSet = app.NewApiVersionSet();
+foreach (var version in apiVersions)
+{
+    if (ApiVersionParser.Default.TryParse(version.TrimStart('v', 'V'), out var apiVersion))
+    {
+        apiVersionSet.HasApiVersion(apiVersion);
+    }
+}
+
+var versionedGroup = app.MapGroup("/api/v{version:apiVersion}")
+    .WithApiVersionSet(apiVersionSet.ReportApiVersions().Build());
+
+app.MapEndpoints(versionedGroup);
 app.MapDefaultEndpoints();
 
 app.Run();

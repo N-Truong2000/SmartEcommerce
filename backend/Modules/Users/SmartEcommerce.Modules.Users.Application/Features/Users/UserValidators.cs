@@ -1,5 +1,3 @@
-using FluentValidation;
-
 namespace SmartEcommerce.Modules.Users.Application.Features.Users;
 
 public sealed class RegisterUserRequestValidator : AbstractValidator<RegisterUserRequest>

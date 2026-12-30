@@ -1,5 +1,3 @@
-using SmartEcommerce.Common.Domain.Results;
-
 namespace SmartEcommerce.Modules.Auth.Domain;
 
 public static class AuthErrors

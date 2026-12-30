@@ -1,6 +1,3 @@
-using SmartEcommerce.Common.Infrastructure.Auth;
-using Xunit;
-
 namespace SmartEcommerce.UnitTests.Common;
 
 public sealed class KeycloakOptionsTests

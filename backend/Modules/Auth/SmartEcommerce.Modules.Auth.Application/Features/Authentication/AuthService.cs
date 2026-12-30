@@ -1,8 +1,3 @@
-using SmartEcommerce.Common.Domain.Results;
-using SmartEcommerce.Modules.Auth.Application.Abstractions;
-using SmartEcommerce.Modules.Auth.Domain;
-using SmartEcommerce.Modules.Users.Contracts;
-
 namespace SmartEcommerce.Modules.Auth.Application.Features.Authentication;
 
 public sealed class AuthService(

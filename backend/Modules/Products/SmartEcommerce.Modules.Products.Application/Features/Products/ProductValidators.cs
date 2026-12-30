@@ -1,5 +1,3 @@
-using FluentValidation;
-
 namespace SmartEcommerce.Modules.Products.Application.Features.Products;
 
 public sealed class CreateProductRequestValidator : AbstractValidator<CreateProductRequest>

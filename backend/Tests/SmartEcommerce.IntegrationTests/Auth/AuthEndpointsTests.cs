@@ -1,9 +1,3 @@
-using System.Net;
-using System.Net.Http.Json;
-using SmartEcommerce.IntegrationTests.Infrastructure;
-using SmartEcommerce.Modules.Auth.Application.Features.Authentication;
-using Xunit;
-
 namespace SmartEcommerce.IntegrationTests.Auth;
 
 public sealed class AuthEndpointsTests : IClassFixture<SmartEcommerceWebApplicationFactory>
@@ -21,7 +15,7 @@ public sealed class AuthEndpointsTests : IClassFixture<SmartEcommerceWebApplicat
         using var client = _factory.CreateClient();
 
         var loginResponse = await client.PostAsJsonAsync(
-            "/api/auth/login",
+            "/api/v1/auth/login",
             new LoginRequest("valid@example.com", "StrongPass123!"));
         Assert.Equal(HttpStatusCode.OK, loginResponse.StatusCode);
 
@@ -31,7 +25,7 @@ public sealed class AuthEndpointsTests : IClassFixture<SmartEcommerceWebApplicat
         Assert.False(string.IsNullOrWhiteSpace(tokens.RefreshToken));
 
         var logoutResponse = await client.PostAsJsonAsync(
-            "/api/auth/logout",
+            "/api/v1/auth/logout",
             new LogoutRequest(tokens.RefreshToken));
         Assert.Equal(HttpStatusCode.NoContent, logoutResponse.StatusCode);
     }
@@ -42,7 +36,7 @@ public sealed class AuthEndpointsTests : IClassFixture<SmartEcommerceWebApplicat
         using var client = _factory.CreateClient();
 
         var response = await client.PostAsJsonAsync(
-            "/api/auth/login",
+            "/api/v1/auth/login",
             new LoginRequest("unknown@example.com", "WrongPassword!"));
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
@@ -54,9 +48,23 @@ public sealed class AuthEndpointsTests : IClassFixture<SmartEcommerceWebApplicat
         using var client = _factory.CreateClient();
 
         var response = await client.PostAsJsonAsync(
-            "/api/auth/logout",
+            "/api/v1/auth/logout",
             new LogoutRequest(""));
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task OpenApiDocuments_ShouldBeAvailablePerVersion()
+    {
+        using var client = _factory.CreateClient();
+
+        var v1Response = await client.GetAsync("/openapi/v1.json");
+        Assert.Equal(HttpStatusCode.OK, v1Response.StatusCode);
+        var v1Body = await v1Response.Content.ReadAsStringAsync();
+        Assert.Contains("/api/v1/auth/login", v1Body);
+
+        var v2Response = await client.GetAsync("/openapi/v2.json");
+        Assert.Equal(HttpStatusCode.OK, v2Response.StatusCode);
     }
 }

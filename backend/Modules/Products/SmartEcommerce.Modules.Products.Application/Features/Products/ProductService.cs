@@ -1,12 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using SmartEcommerce.Common.Application.Caching;
-using SmartEcommerce.Common.Application.Clock;
-using SmartEcommerce.Common.Application.EventBus;
-using SmartEcommerce.Common.Domain.Results;
-using SmartEcommerce.Modules.Products.Application.Abstractions;
-using SmartEcommerce.Modules.Products.Contracts.Events;
-using SmartEcommerce.Modules.Products.Domain.Products;
-
 namespace SmartEcommerce.Modules.Products.Application.Features.Products;
 
 public sealed class ProductService(

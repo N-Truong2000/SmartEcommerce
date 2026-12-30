@@ -1,5 +1,3 @@
-using SmartEcommerce.Common.Application.EventBus;
-
 namespace SmartEcommerce.Modules.Users.Contracts.Events;
 
 public sealed record UserRegisteredIntegrationEvent(

@@ -1,7 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using SmartEcommerce.Modules.Users.Application.Abstractions;
-using SmartEcommerce.Modules.Users.Domain.Users;
-
 namespace SmartEcommerce.Modules.Users.Infrastructure.Persistence;
 
 public sealed class UsersDbContext(DbContextOptions<UsersDbContext> options)

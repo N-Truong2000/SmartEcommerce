@@ -1,0 +1,16 @@
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Logging;
+global using Microsoft.Extensions.Options;
+global using SmartEcommerce.Common.Domain.Results;
+global using SmartEcommerce.Common.Infrastructure.Auth;
+global using SmartEcommerce.Common.Presentation.Endpoints;
+global using SmartEcommerce.Modules.Auth.Application.Abstractions;
+global using SmartEcommerce.Modules.Auth.Application;
+global using SmartEcommerce.Modules.Auth.Contracts;
+global using SmartEcommerce.Modules.Auth.Domain;
+global using SmartEcommerce.Modules.Auth.Infrastructure.Identity;
+global using SmartEcommerce.Modules.Auth.Infrastructure.PublicApi;
+global using System.Net.Http.Json;
+global using System.Net;
+global using System.Text.Json.Serialization;

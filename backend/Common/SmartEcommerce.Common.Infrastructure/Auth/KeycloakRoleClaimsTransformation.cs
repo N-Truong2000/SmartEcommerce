@@ -1,8 +1,3 @@
-using System.Security.Claims;
-using System.Text.Json;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.Extensions.Options;
-
 namespace SmartEcommerce.Common.Infrastructure.Auth;
 
 internal sealed class KeycloakRoleClaimsTransformation(IOptions<KeycloakOptions> options)

@@ -1,5 +1,3 @@
-using SmartEcommerce.AppHost.Extensions;
-
 var builder = DistributedApplication.CreateBuilder(args);
 
 // Infrastructure

@@ -1,11 +1,3 @@
-using System.Reflection;
-using NetArchTest.Rules;
-using SmartEcommerce.Modules.Auth.Application.Features.Authentication;
-using SmartEcommerce.Modules.Auth.Contracts;
-using SmartEcommerce.Modules.Auth.Domain;
-using SmartEcommerce.Modules.Auth.Infrastructure;
-using Xunit;
-
 namespace SmartEcommerce.ArchitectureTests.Layers;
 
 public sealed class AuthLayerTests

@@ -1,20 +1,12 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Routing;
-using SmartEcommerce.Common.Presentation.Endpoints;
-using SmartEcommerce.Common.Presentation.Filters;
-using SmartEcommerce.Common.Presentation.Results;
-using SmartEcommerce.Modules.Users.Application.Features.Users;
-
 namespace SmartEcommerce.Modules.Users.Presentation.Endpoints;
 
 internal sealed class UserEndpoints : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/api/users")
-            .WithTags("Users");
+        var group = app.MapGroup("/users")
+            .WithTags("Users")
+            .MapToApiVersion(1.0);
 
         group.MapPost("/register", Register)
             .AllowAnonymous()
@@ -46,7 +38,7 @@ internal sealed class UserEndpoints : IEndpoint
     {
         var result = await userService.RegisterAsync(request, cancellationToken);
         return result.IsSuccess
-            ? TypedResults.Created($"/api/users/{result.Value.Id}", result.Value)
+            ? TypedResults.Created($"/api/v1/users/{result.Value.Id}", result.Value)
             : ApiResults.Problem(result);
     }
 

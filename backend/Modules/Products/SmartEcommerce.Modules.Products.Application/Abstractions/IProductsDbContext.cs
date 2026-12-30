@@ -1,6 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using SmartEcommerce.Modules.Products.Domain.Products;
-
 namespace SmartEcommerce.Modules.Products.Application.Abstractions;
 
 public interface IProductsDbContext

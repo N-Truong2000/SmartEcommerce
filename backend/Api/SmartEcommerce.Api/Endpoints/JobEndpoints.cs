@@ -1,16 +1,12 @@
-using Hangfire;
-using Microsoft.AspNetCore.Http.HttpResults;
-using SmartEcommerce.Common.Application.Jobs;
-using SmartEcommerce.Common.Presentation.Endpoints;
-
 namespace SmartEcommerce.Api.Endpoints;
 
 internal sealed class JobEndpoints : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/api/jobs")
-            .WithTags("Jobs");
+        var group = app.MapGroup("/jobs")
+            .WithTags("Jobs")
+            .MapToApiVersion(2.0);
 
         group.MapPost("/sample", EnqueueSampleJob)
             .WithName("EnqueueSampleJob")

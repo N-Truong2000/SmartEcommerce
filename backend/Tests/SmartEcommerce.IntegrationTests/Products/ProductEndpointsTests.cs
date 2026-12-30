@@ -1,9 +1,3 @@
-using System.Net;
-using System.Net.Http.Json;
-using SmartEcommerce.IntegrationTests.Infrastructure;
-using SmartEcommerce.Modules.Products.Application.Features.Products;
-using Xunit;
-
 namespace SmartEcommerce.IntegrationTests.Products;
 
 public sealed class ProductEndpointsTests : IClassFixture<SmartEcommerceWebApplicationFactory>
@@ -29,27 +23,27 @@ public sealed class ProductEndpointsTests : IClassFixture<SmartEcommerceWebAppli
     public async Task ProductCrudLifecycle_ShouldWorkEndToEnd()
     {
         var createRequest = new CreateProductRequest("Gaming Monitor", "MON-27-4K", "4K IPS", 499.99m, 20);
-        var createResponse = await _client.PostAsJsonAsync("/api/products", createRequest);
+        var createResponse = await _client.PostAsJsonAsync("/api/v1/products", createRequest);
 
         Assert.Equal(HttpStatusCode.Created, createResponse.StatusCode);
         var created = await createResponse.Content.ReadFromJsonAsync<ProductResponse>();
         Assert.NotNull(created);
         Assert.Equal("MON-27-4K", created.Sku);
 
-        var getResponse = await _client.GetAsync($"/api/products/{created.Id}");
+        var getResponse = await _client.GetAsync($"/api/v1/products/{created.Id}");
         Assert.Equal(HttpStatusCode.OK, getResponse.StatusCode);
 
         var updateRequest = new UpdateProductRequest("Gaming Monitor OLED", "4K OLED", 699.99m, 15, true);
-        var updateResponse = await _client.PutAsJsonAsync($"/api/products/{created.Id}", updateRequest);
+        var updateResponse = await _client.PutAsJsonAsync($"/api/v1/products/{created.Id}", updateRequest);
         Assert.Equal(HttpStatusCode.OK, updateResponse.StatusCode);
         var updated = await updateResponse.Content.ReadFromJsonAsync<ProductResponse>();
         Assert.NotNull(updated);
         Assert.Equal("Gaming Monitor OLED", updated.Name);
 
-        var deleteResponse = await _client.DeleteAsync($"/api/products/{created.Id}");
+        var deleteResponse = await _client.DeleteAsync($"/api/v1/products/{created.Id}");
         Assert.Equal(HttpStatusCode.NoContent, deleteResponse.StatusCode);
 
-        var afterDeleteResponse = await _client.GetAsync($"/api/products/{created.Id}");
+        var afterDeleteResponse = await _client.GetAsync($"/api/v1/products/{created.Id}");
         Assert.Equal(HttpStatusCode.NotFound, afterDeleteResponse.StatusCode);
     }
 
@@ -58,7 +52,7 @@ public sealed class ProductEndpointsTests : IClassFixture<SmartEcommerceWebAppli
     {
         var invalidRequest = new CreateProductRequest("", "", null, -10m, -1);
 
-        var response = await _client.PostAsJsonAsync("/api/products", invalidRequest);
+        var response = await _client.PostAsJsonAsync("/api/v1/products", invalidRequest);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
@@ -68,8 +62,8 @@ public sealed class ProductEndpointsTests : IClassFixture<SmartEcommerceWebAppli
     {
         var request = new CreateProductRequest("USB-C Hub", "HUB-DUP-01", null, 39.99m, 10);
 
-        var first = await _client.PostAsJsonAsync("/api/products", request);
-        var second = await _client.PostAsJsonAsync("/api/products", request);
+        var first = await _client.PostAsJsonAsync("/api/v1/products", request);
+        var second = await _client.PostAsJsonAsync("/api/v1/products", request);
 
         Assert.Equal(HttpStatusCode.Created, first.StatusCode);
         Assert.Equal(HttpStatusCode.Conflict, second.StatusCode);

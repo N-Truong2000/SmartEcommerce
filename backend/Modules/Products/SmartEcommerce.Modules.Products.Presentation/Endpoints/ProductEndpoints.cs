@@ -1,20 +1,12 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Routing;
-using SmartEcommerce.Common.Presentation.Endpoints;
-using SmartEcommerce.Common.Presentation.Filters;
-using SmartEcommerce.Common.Presentation.Results;
-using SmartEcommerce.Modules.Products.Application.Features.Products;
-
 namespace SmartEcommerce.Modules.Products.Presentation.Endpoints;
 
 internal sealed class ProductEndpoints : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/api/products")
-            .WithTags("Products");
+        var group = app.MapGroup("/products")
+            .WithTags("Products")
+            .MapToApiVersion(1.0);
 
         group.MapGet("/", GetAll)
             .WithName("GetProducts")
@@ -62,7 +54,7 @@ internal sealed class ProductEndpoints : IEndpoint
     {
         var result = await productService.CreateAsync(request, cancellationToken);
         return result.IsSuccess
-            ? TypedResults.Created($"/api/products/{result.Value.Id}", result.Value)
+            ? TypedResults.Created($"/api/v1/products/{result.Value.Id}", result.Value)
             : ApiResults.Problem(result);
     }
 

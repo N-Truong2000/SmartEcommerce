@@ -1,7 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using SmartEcommerce.Modules.Products.Domain.Products;
-
 namespace SmartEcommerce.Modules.Products.Infrastructure.Persistence;
 
 internal sealed class ProductConfiguration : IEntityTypeConfiguration<Product>

@@ -1,6 +1,3 @@
-using Microsoft.Extensions.Logging;
-using SmartEcommerce.Common.Application.Jobs;
-
 namespace SmartEcommerce.Common.Infrastructure.Jobs;
 
 internal sealed class SampleBackgroundJob(ILogger<SampleBackgroundJob> logger) : ISampleBackgroundJob

@@ -1,14 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Migrations;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using SmartEcommerce.Common.Presentation.Endpoints;
-using SmartEcommerce.Modules.Products.Application;
-using SmartEcommerce.Modules.Products.Application.Abstractions;
-using SmartEcommerce.Modules.Products.Contracts;
-using SmartEcommerce.Modules.Products.Infrastructure.Persistence;
-using SmartEcommerce.Modules.Products.Infrastructure.PublicApi;
-
 namespace SmartEcommerce.Modules.Products.Infrastructure;
 
 public static class ProductsModule

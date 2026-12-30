@@ -1,10 +1,3 @@
-using System.Net;
-using System.Net.Http.Json;
-using Microsoft.Extensions.Options;
-using SmartEcommerce.Common.Domain.Results;
-using SmartEcommerce.Common.Infrastructure.Auth;
-using SmartEcommerce.Modules.Users.Domain.Users;
-
 namespace SmartEcommerce.Modules.Users.Infrastructure.Identity;
 
 internal sealed class KeycloakAdminClient(

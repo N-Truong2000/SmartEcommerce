@@ -1,10 +1,3 @@
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using SmartEcommerce.Common.Domain.Results;
-using SmartEcommerce.Common.Infrastructure.Auth;
-using SmartEcommerce.Modules.Auth.Application.Abstractions;
-using SmartEcommerce.Modules.Auth.Domain;
-
 namespace SmartEcommerce.Modules.Auth.Infrastructure.Identity;
 
 internal sealed class KeycloakAuthIdentityProvider(

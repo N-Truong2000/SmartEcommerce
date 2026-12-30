@@ -1,6 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using SmartEcommerce.Modules.Users.Domain.Users;
-
 namespace SmartEcommerce.Modules.Users.Application.Abstractions;
 
 public interface IUsersDbContext

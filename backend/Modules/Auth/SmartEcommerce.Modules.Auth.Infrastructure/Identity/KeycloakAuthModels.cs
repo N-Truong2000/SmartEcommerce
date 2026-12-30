@@ -1,5 +1,3 @@
-using System.Text.Json.Serialization;
-
 namespace SmartEcommerce.Modules.Auth.Infrastructure.Identity;
 
 internal sealed class KeycloakAuthTokenResponse

@@ -1,16 +1,3 @@
-using System.Reflection;
-using NetArchTest.Rules;
-using SmartEcommerce.Modules.Auth.Application.Features.Authentication;
-using SmartEcommerce.Modules.Auth.Domain;
-using SmartEcommerce.Modules.Auth.Infrastructure;
-using SmartEcommerce.Modules.Products.Application.Features.Products;
-using SmartEcommerce.Modules.Products.Domain.Products;
-using SmartEcommerce.Modules.Products.Infrastructure;
-using SmartEcommerce.Modules.Users.Application.Features.Users;
-using SmartEcommerce.Modules.Users.Domain.Users;
-using SmartEcommerce.Modules.Users.Infrastructure;
-using Xunit;
-
 namespace SmartEcommerce.ArchitectureTests.Modules;
 
 public sealed class ModuleBoundaryTests

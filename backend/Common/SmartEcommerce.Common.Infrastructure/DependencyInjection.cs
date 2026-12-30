@@ -1,17 +1,3 @@
-using Hangfire;
-using Hangfire.PostgreSql;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using SmartEcommerce.Common.Application.Caching;
-using SmartEcommerce.Common.Application.Clock;
-using SmartEcommerce.Common.Application.EventBus;
-using SmartEcommerce.Common.Application.Jobs;
-using SmartEcommerce.Common.Infrastructure.Auth;
-using SmartEcommerce.Common.Infrastructure.Caching;
-using SmartEcommerce.Common.Infrastructure.Clock;
-using SmartEcommerce.Common.Infrastructure.EventBus;
-using SmartEcommerce.Common.Infrastructure.Jobs;
-
 namespace SmartEcommerce.Common.Infrastructure;
 
 public static class DependencyInjection

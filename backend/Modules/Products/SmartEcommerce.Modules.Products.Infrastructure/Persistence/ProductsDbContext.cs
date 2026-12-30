@@ -1,7 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using SmartEcommerce.Modules.Products.Application.Abstractions;
-using SmartEcommerce.Modules.Products.Domain.Products;
-
 namespace SmartEcommerce.Modules.Products.Infrastructure.Persistence;
 
 public sealed class ProductsDbContext(DbContextOptions<ProductsDbContext> options)

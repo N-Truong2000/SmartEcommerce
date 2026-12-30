@@ -1,11 +1,3 @@
-using System.Reflection;
-using NetArchTest.Rules;
-using SmartEcommerce.Common.Application.Caching;
-using SmartEcommerce.Common.Domain.Entities;
-using SmartEcommerce.Common.Infrastructure.Auth;
-using SmartEcommerce.Common.Presentation.Endpoints;
-using Xunit;
-
 namespace SmartEcommerce.ArchitectureTests.Layers;
 
 public sealed class CommonLayerTests

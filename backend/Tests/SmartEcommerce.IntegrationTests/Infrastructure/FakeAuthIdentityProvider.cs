@@ -1,8 +1,3 @@
-using System.Collections.Concurrent;
-using SmartEcommerce.Common.Domain.Results;
-using SmartEcommerce.Modules.Auth.Application.Abstractions;
-using SmartEcommerce.Modules.Auth.Domain;
-
 namespace SmartEcommerce.IntegrationTests.Infrastructure;
 
 public sealed class FakeAuthIdentityProvider : IAuthIdentityProvider

@@ -1,5 +1,3 @@
-using Aspire.Hosting.Dotnet;
-
 namespace SmartEcommerce.AppHost.Extensions;
 
 internal static class CmsExtensions

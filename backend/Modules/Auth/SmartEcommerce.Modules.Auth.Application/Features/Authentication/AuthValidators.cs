@@ -1,5 +1,3 @@
-using FluentValidation;
-
 namespace SmartEcommerce.Modules.Auth.Application.Features.Authentication;
 
 public sealed class LoginRequestValidator : AbstractValidator<LoginRequest>

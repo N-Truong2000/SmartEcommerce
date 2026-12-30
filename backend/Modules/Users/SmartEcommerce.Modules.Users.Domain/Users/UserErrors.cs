@@ -1,5 +1,3 @@
-using SmartEcommerce.Common.Domain.Results;
-
 namespace SmartEcommerce.Modules.Users.Domain.Users;
 
 public static class UserErrors

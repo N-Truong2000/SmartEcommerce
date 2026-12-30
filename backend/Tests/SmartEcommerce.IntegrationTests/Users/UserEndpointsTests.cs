@@ -1,9 +1,3 @@
-using System.Net;
-using System.Net.Http.Json;
-using SmartEcommerce.IntegrationTests.Infrastructure;
-using SmartEcommerce.Modules.Users.Application.Features.Users;
-using Xunit;
-
 namespace SmartEcommerce.IntegrationTests.Users;
 
 public sealed class UserEndpointsTests : IClassFixture<SmartEcommerceWebApplicationFactory>
@@ -21,7 +15,7 @@ public sealed class UserEndpointsTests : IClassFixture<SmartEcommerceWebApplicat
         using var client = _factory.CreateClient();
         var request = new RegisterUserRequest("newuser@example.com", "StrongPass123!", "Anh", "Pham");
 
-        var response = await client.PostAsJsonAsync("/api/users/register", request);
+        var response = await client.PostAsJsonAsync("/api/v1/users/register", request);
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         var created = await response.Content.ReadFromJsonAsync<UserResponse>();
@@ -35,7 +29,7 @@ public sealed class UserEndpointsTests : IClassFixture<SmartEcommerceWebApplicat
     {
         using var client = _factory.CreateClient();
 
-        var response = await client.GetAsync("/api/users/me");
+        var response = await client.GetAsync("/api/v1/users/me");
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
@@ -50,7 +44,7 @@ public sealed class UserEndpointsTests : IClassFixture<SmartEcommerceWebApplicat
         client.DefaultRequestHeaders.Add(TestAuthHandler.LastNameHeader, "Tran");
         client.DefaultRequestHeaders.Add(TestAuthHandler.RolesHeader, "customer,admin");
 
-        var meResponse = await client.GetAsync("/api/users/me");
+        var meResponse = await client.GetAsync("/api/v1/users/me");
 
         Assert.Equal(HttpStatusCode.OK, meResponse.StatusCode);
         var profile = await meResponse.Content.ReadFromJsonAsync<UserResponse>();
@@ -61,7 +55,7 @@ public sealed class UserEndpointsTests : IClassFixture<SmartEcommerceWebApplicat
         Assert.Contains("admin", profile.Roles);
 
         var updateResponse = await client.PutAsJsonAsync(
-            "/api/users/me",
+            "/api/v1/users/me",
             new UpdateUserProfileRequest("Khoa Updated", "Tran Updated"));
 
         Assert.Equal(HttpStatusCode.OK, updateResponse.StatusCode);

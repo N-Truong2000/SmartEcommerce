@@ -1,13 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using SmartEcommerce.Common.Application.Auth;
-using SmartEcommerce.Common.Application.Caching;
-using SmartEcommerce.Common.Application.Clock;
-using SmartEcommerce.Common.Application.EventBus;
-using SmartEcommerce.Common.Domain.Results;
-using SmartEcommerce.Modules.Users.Application.Abstractions;
-using SmartEcommerce.Modules.Users.Contracts.Events;
-using SmartEcommerce.Modules.Users.Domain.Users;
-
 namespace SmartEcommerce.Modules.Users.Application.Features.Users;
 
 public sealed class UserService(

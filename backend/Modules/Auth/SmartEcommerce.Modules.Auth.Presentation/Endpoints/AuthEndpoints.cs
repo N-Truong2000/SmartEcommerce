@@ -1,20 +1,12 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Routing;
-using SmartEcommerce.Common.Presentation.Endpoints;
-using SmartEcommerce.Common.Presentation.Filters;
-using SmartEcommerce.Common.Presentation.Results;
-using SmartEcommerce.Modules.Auth.Application.Features.Authentication;
-
 namespace SmartEcommerce.Modules.Auth.Presentation.Endpoints;
 
 internal sealed class AuthEndpoints : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/api/auth")
-            .WithTags("Auth");
+        var group = app.MapGroup("/auth")
+            .WithTags("Auth")
+            .MapToApiVersion(1.0);
 
         group.MapPost("/login", Login)
             .AllowAnonymous()

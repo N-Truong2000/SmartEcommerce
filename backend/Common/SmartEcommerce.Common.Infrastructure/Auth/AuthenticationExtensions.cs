@@ -1,9 +1,3 @@
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using SmartEcommerce.Common.Application.Auth;
-
 namespace SmartEcommerce.Common.Infrastructure.Auth;
 
 public static class AuthenticationExtensions

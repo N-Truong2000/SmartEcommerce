@@ -1,6 +1,3 @@
-using SmartEcommerce.Modules.Products.Domain.Products;
-using Xunit;
-
 namespace SmartEcommerce.UnitTests.Products;
 
 public sealed class ProductDomainTests

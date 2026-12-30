@@ -1,7 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using SmartEcommerce.Modules.Products.Application.Abstractions;
-using SmartEcommerce.Modules.Products.Contracts;
-
 namespace SmartEcommerce.Modules.Products.Infrastructure.PublicApi;
 
 internal sealed class ProductsModuleApi(IProductsDbContext dbContext) : IProductsModuleApi

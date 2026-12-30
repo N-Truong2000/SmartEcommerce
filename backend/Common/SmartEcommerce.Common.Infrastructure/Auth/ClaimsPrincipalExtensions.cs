@@ -1,5 +1,3 @@
-using System.Security.Claims;
-
 namespace SmartEcommerce.Common.Infrastructure.Auth;
 
 public static class ClaimsPrincipalExtensions

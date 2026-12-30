@@ -1,7 +1,3 @@
-using System.Text.Json;
-using Microsoft.Extensions.Caching.Distributed;
-using SmartEcommerce.Common.Application.Caching;
-
 namespace SmartEcommerce.Common.Infrastructure.Caching;
 
 internal sealed class RedisCacheService(IDistributedCache cache) : ICacheService

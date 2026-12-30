@@ -36,7 +36,7 @@ export class AuthService {
     this._loading.set(true);
     this._error.set(null);
 
-    return this.http.post<AuthTokenResponse>('/api/auth/login', credentials).pipe(
+    return this.http.post<AuthTokenResponse>('/api/v1/auth/login', credentials).pipe(
       tap((tokens) => this.saveTokens(tokens)),
       switchMap(() => this.loadCurrentUser()),
       catchError((err: HttpErrorResponse) => {
@@ -55,7 +55,7 @@ export class AuthService {
     this._error.set(null);
 
     const request$ = refreshToken
-      ? this.http.post<void>('/api/auth/logout', { refreshToken }).pipe(
+      ? this.http.post<void>('/api/v1/auth/logout', { refreshToken }).pipe(
           catchError(() => of(undefined)),
         )
       : of(undefined);
@@ -67,7 +67,7 @@ export class AuthService {
   }
 
   loadCurrentUser(): Observable<UserProfile> {
-    return this.http.get<UserProfile>('/api/users/me').pipe(
+    return this.http.get<UserProfile>('/api/v1/users/me').pipe(
       tap((profile) => this._user.set(profile)),
     );
   }

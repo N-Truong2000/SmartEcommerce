@@ -1,11 +1,3 @@
-using NSubstitute;
-using SmartEcommerce.Common.Domain.Results;
-using SmartEcommerce.Modules.Auth.Application.Abstractions;
-using SmartEcommerce.Modules.Auth.Application.Features.Authentication;
-using SmartEcommerce.Modules.Auth.Domain;
-using SmartEcommerce.Modules.Users.Contracts;
-using Xunit;
-
 namespace SmartEcommerce.UnitTests.Auth;
 
 public sealed class AuthServiceTests

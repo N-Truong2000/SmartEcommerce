@@ -1,5 +1,3 @@
-using SmartEcommerce.Common.Domain.Results;
-
 namespace SmartEcommerce.Modules.Auth.Application.Abstractions;
 
 public sealed record AuthLoginModel(

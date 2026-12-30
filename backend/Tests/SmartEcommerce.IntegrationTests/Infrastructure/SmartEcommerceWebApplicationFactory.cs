@@ -1,14 +1,3 @@
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using SmartEcommerce.Modules.Auth.Application.Abstractions;
-using SmartEcommerce.Modules.Products.Infrastructure.Persistence;
-using SmartEcommerce.Modules.Users.Application.Abstractions;
-using SmartEcommerce.Modules.Users.Infrastructure.Persistence;
-
 namespace SmartEcommerce.IntegrationTests.Infrastructure;
 
 public sealed class SmartEcommerceWebApplicationFactory : WebApplicationFactory<Program>

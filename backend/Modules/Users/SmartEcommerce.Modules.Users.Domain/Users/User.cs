@@ -1,6 +1,3 @@
-using SmartEcommerce.Common.Domain.Entities;
-using SmartEcommerce.Common.Domain.Results;
-
 namespace SmartEcommerce.Modules.Users.Domain.Users;
 
 public sealed class User : BaseEntity
