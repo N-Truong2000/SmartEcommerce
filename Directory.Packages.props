@@ -26,9 +26,10 @@
     <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.15" />
     <PackageVersion Include="Microsoft.Extensions.ServiceDiscovery" Version="10.10.0" />
 
-    <!-- Validation -->
+    <!-- Validation & CQRS -->
     <PackageVersion Include="FluentValidation" Version="12.2.0" />
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+    <PackageVersion Include="MediatR" Version="12.5.0" />
 
     <!-- OpenAPI UI (Scalar) -->
     <PackageVersion Include="Scalar.AspNetCore" Version="3.6.0" />

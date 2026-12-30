@@ -1,4 +1,4 @@
-namespace SmartEcommerce.Api.OpenApi;
+namespace SmartEcommerce.Api.ConfigureOptions;
 
 internal sealed class ConfigureApiVersioningOptions : IConfigureOptions<ApiVersioningOptions>
 {

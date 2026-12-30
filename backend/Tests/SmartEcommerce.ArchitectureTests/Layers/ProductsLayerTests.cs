@@ -3,7 +3,7 @@ namespace SmartEcommerce.ArchitectureTests.Layers;
 public sealed class ProductsLayerTests
 {
     private static readonly Assembly DomainAssembly = typeof(Product).Assembly;
-    private static readonly Assembly ApplicationAssembly = typeof(IProductService).Assembly;
+    private static readonly Assembly ApplicationAssembly = typeof(CreateProductCommand).Assembly;
     private static readonly Assembly PresentationAssembly = SmartEcommerce.Modules.Products.Presentation.AssemblyReference.Assembly;
     private static readonly Assembly InfrastructureAssembly = typeof(ProductsModule).Assembly;
     private static readonly Assembly ContractsAssembly = typeof(IProductsModuleApi).Assembly;

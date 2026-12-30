@@ -3,7 +3,7 @@ namespace SmartEcommerce.ArchitectureTests.Layers;
 public sealed class UsersLayerTests
 {
     private static readonly Assembly DomainAssembly = typeof(User).Assembly;
-    private static readonly Assembly ApplicationAssembly = typeof(IUserService).Assembly;
+    private static readonly Assembly ApplicationAssembly = typeof(RegisterUserCommand).Assembly;
     private static readonly Assembly PresentationAssembly = SmartEcommerce.Modules.Users.Presentation.AssemblyReference.Assembly;
     private static readonly Assembly InfrastructureAssembly = typeof(UsersModule).Assembly;
     private static readonly Assembly ContractsAssembly = typeof(IUsersModuleApi).Assembly;

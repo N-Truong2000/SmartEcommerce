@@ -1,9 +1,9 @@
 namespace SmartEcommerce.UnitTests.Auth;
 
-public sealed class AuthServiceTests
+public sealed class AuthHandlerTests
 {
     [Fact]
-    public async Task LoginAsync_ShouldReturnTokens_WhenCredentialsAreValid()
+    public async Task LoginCommandHandler_ShouldReturnTokens_WhenCredentialsAreValid()
     {
         var identityProvider = Substitute.For<IAuthIdentityProvider>();
         identityProvider
@@ -15,9 +15,9 @@ public sealed class AuthServiceTests
             .GetUserByEmailAsync("buyer@example.com", Arg.Any<CancellationToken>())
             .Returns(new UserContract(Guid.NewGuid(), "kc-1", "buyer@example.com", "Minh", "Do", true));
 
-        var service = new AuthService(identityProvider, usersApi);
+        var handler = new LoginCommandHandler(identityProvider, usersApi);
 
-        var result = await service.LoginAsync(new LoginRequest("  Buyer@Example.com ", "StrongPass123!"));
+        var result = await handler.Handle(new LoginCommand("  Buyer@Example.com ", "StrongPass123!"), CancellationToken.None);
 
         Assert.True(result.IsSuccess);
         Assert.Equal("access-1", result.Value.AccessToken);
@@ -29,7 +29,7 @@ public sealed class AuthServiceTests
     }
 
     [Fact]
-    public async Task LoginAsync_ShouldReturnForbidden_WhenUserIsInactive()
+    public async Task LoginCommandHandler_ShouldReturnForbidden_WhenUserIsInactive()
     {
         var identityProvider = Substitute.For<IAuthIdentityProvider>();
         var usersApi = Substitute.For<IUsersModuleApi>();
@@ -37,9 +37,9 @@ public sealed class AuthServiceTests
             .GetUserByEmailAsync("locked@example.com", Arg.Any<CancellationToken>())
             .Returns(new UserContract(Guid.NewGuid(), "kc-2", "locked@example.com", "Lan", "Le", false));
 
-        var service = new AuthService(identityProvider, usersApi);
+        var handler = new LoginCommandHandler(identityProvider, usersApi);
 
-        var result = await service.LoginAsync(new LoginRequest("locked@example.com", "StrongPass123!"));
+        var result = await handler.Handle(new LoginCommand("locked@example.com", "StrongPass123!"), CancellationToken.None);
 
         Assert.True(result.IsFailure);
         Assert.Equal(AuthErrors.UserInactive.Code, result.Error.Code);
@@ -47,16 +47,16 @@ public sealed class AuthServiceTests
     }
 
     [Fact]
-    public async Task LogoutAsync_ShouldDelegateRefreshTokenRevocationToIdentityProvider()
+    public async Task LogoutCommandHandler_ShouldDelegateRefreshTokenRevocationToIdentityProvider()
     {
         var identityProvider = Substitute.For<IAuthIdentityProvider>();
         identityProvider
             .LogoutAsync("refresh-1", Arg.Any<CancellationToken>())
             .Returns(Result.Success());
 
-        var service = new AuthService(identityProvider, Substitute.For<IUsersModuleApi>());
+        var handler = new LogoutCommandHandler(identityProvider);
 
-        var result = await service.LogoutAsync(new LogoutRequest("  refresh-1  "));
+        var result = await handler.Handle(new LogoutCommand("  refresh-1  "), CancellationToken.None);
 
         Assert.True(result.IsSuccess);
         await identityProvider.Received(1).LogoutAsync("refresh-1", Arg.Any<CancellationToken>());

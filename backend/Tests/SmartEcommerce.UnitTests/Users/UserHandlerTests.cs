@@ -1,6 +1,6 @@
 namespace SmartEcommerce.UnitTests.Users;
 
-public sealed class UserServiceTests
+public sealed class UserHandlerTests
 {
     private static UsersDbContext CreateDbContext()
     {
@@ -12,7 +12,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task RegisterAsync_ShouldProvisionInKeycloakAndPersistLocally()
+    public async Task RegisterUserCommandHandler_ShouldProvisionInKeycloakAndPersistLocally()
     {
         await using var dbContext = CreateDbContext();
         var identityProvider = Substitute.For<IIdentityProviderService>();
@@ -20,16 +20,14 @@ public sealed class UserServiceTests
             .RegisterUserAsync(Arg.Any<IdentityRegistrationModel>(), Arg.Any<CancellationToken>())
             .Returns(Result.Success("kc-user-001"));
 
-        var currentUser = Substitute.For<ICurrentUser>();
-        var cacheService = Substitute.For<ICacheService>();
         var eventBus = Substitute.For<IEventBus>();
         var clock = Substitute.For<IDateTimeProvider>();
         clock.UtcNow.Returns(DateTimeOffset.UtcNow);
 
-        var service = new UserService(dbContext, identityProvider, currentUser, cacheService, eventBus, clock);
-        var request = new RegisterUserRequest("buyer@example.com", "StrongPass123!", "Minh", "Nguyen");
+        var handler = new RegisterUserCommandHandler(dbContext, identityProvider, eventBus, clock);
+        var command = new RegisterUserCommand("buyer@example.com", "StrongPass123!", "Minh", "Nguyen");
 
-        var result = await service.RegisterAsync(request);
+        var result = await handler.Handle(command, CancellationToken.None);
 
         Assert.True(result.IsSuccess);
         Assert.Equal("kc-user-001", result.Value.IdentityId);
@@ -41,10 +39,9 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task GetCurrentUserAsync_ShouldAutoSyncUserFromKeycloakClaims()
+    public async Task GetCurrentUserQueryHandler_ShouldAutoSyncUserFromKeycloakClaims()
     {
         await using var dbContext = CreateDbContext();
-        var identityProvider = Substitute.For<IIdentityProviderService>();
         var currentUser = Substitute.For<ICurrentUser>();
         currentUser.IsAuthenticated.Returns(true);
         currentUser.IdentityId.Returns("kc-sso-999");
@@ -53,14 +50,13 @@ public sealed class UserServiceTests
         currentUser.LastName.Returns("Le");
         currentUser.Roles.Returns(["customer", "admin"]);
 
-        var cacheService = Substitute.For<ICacheService>();
         var eventBus = Substitute.For<IEventBus>();
         var clock = Substitute.For<IDateTimeProvider>();
         clock.UtcNow.Returns(DateTimeOffset.UtcNow);
 
-        var service = new UserService(dbContext, identityProvider, currentUser, cacheService, eventBus, clock);
+        var handler = new GetCurrentUserQueryHandler(dbContext, currentUser, eventBus, clock);
 
-        var result = await service.GetCurrentUserAsync();
+        var result = await handler.Handle(new GetCurrentUserQuery(), CancellationToken.None);
 
         Assert.True(result.IsSuccess);
         Assert.Equal("kc-sso-999", result.Value.IdentityId);

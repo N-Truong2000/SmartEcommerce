@@ -3,7 +3,7 @@ namespace SmartEcommerce.ArchitectureTests.Layers;
 public sealed class AuthLayerTests
 {
     private static readonly Assembly DomainAssembly = typeof(AuthErrors).Assembly;
-    private static readonly Assembly ApplicationAssembly = typeof(IAuthService).Assembly;
+    private static readonly Assembly ApplicationAssembly = typeof(LoginCommand).Assembly;
     private static readonly Assembly PresentationAssembly = SmartEcommerce.Modules.Auth.Presentation.AssemblyReference.Assembly;
     private static readonly Assembly InfrastructureAssembly = typeof(AuthModule).Assembly;
     private static readonly Assembly ContractsAssembly = typeof(IAuthModuleApi).Assembly;

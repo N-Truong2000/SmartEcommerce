@@ -7,6 +7,8 @@ global using Microsoft.AspNetCore.OpenApi;
 global using Microsoft.Extensions.Options;
 global using Microsoft.OpenApi;
 global using Scalar.AspNetCore;
+global using SmartEcommerce.Api.ConfigureOptions;
+global using SmartEcommerce.Api.Extensions;
 global using SmartEcommerce.Api.OpenApi;
 global using SmartEcommerce.Common.Application.Jobs;
 global using SmartEcommerce.Common.Application;

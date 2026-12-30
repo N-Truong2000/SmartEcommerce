@@ -6,6 +6,18 @@ public static class DependencyInjection
         this IServiceCollection services,
         params Assembly[] moduleApplicationAssemblies)
     {
+        services.AddMediatR(config =>
+        {
+            config.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly);
+
+            if (moduleApplicationAssemblies.Length > 0)
+            {
+                config.RegisterServicesFromAssemblies(moduleApplicationAssemblies);
+            }
+
+            config.AddOpenBehavior(typeof(RequestLoggingPipelineBehavior<,>));
+        });
+
         if (moduleApplicationAssemblies.Length > 0)
         {
             services.AddValidatorsFromAssemblies(moduleApplicationAssemblies, includeInternalTypes: true);

@@ -5,7 +5,7 @@ public sealed class ModuleBoundaryTests
     private static readonly Assembly[] AuthAssemblies =
     [
         typeof(AuthErrors).Assembly,
-        typeof(IAuthService).Assembly,
+        typeof(LoginCommand).Assembly,
         SmartEcommerce.Modules.Auth.Presentation.AssemblyReference.Assembly,
         typeof(AuthModule).Assembly
     ];
@@ -13,7 +13,7 @@ public sealed class ModuleBoundaryTests
     private static readonly Assembly[] ProductsAssemblies =
     [
         typeof(Product).Assembly,
-        typeof(IProductService).Assembly,
+        typeof(CreateProductCommand).Assembly,
         SmartEcommerce.Modules.Products.Presentation.AssemblyReference.Assembly,
         typeof(ProductsModule).Assembly
     ];
@@ -21,7 +21,7 @@ public sealed class ModuleBoundaryTests
     private static readonly Assembly[] UsersAssemblies =
     [
         typeof(User).Assembly,
-        typeof(IUserService).Assembly,
+        typeof(RegisterUserCommand).Assembly,
         SmartEcommerce.Modules.Users.Presentation.AssemblyReference.Assembly,
         typeof(UsersModule).Assembly
     ];

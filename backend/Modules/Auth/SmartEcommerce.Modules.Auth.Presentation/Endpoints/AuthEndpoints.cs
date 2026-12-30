@@ -23,10 +23,10 @@ internal sealed class AuthEndpoints : IEndpoint
 
     private static async Task<Results<Ok<AuthTokenResponse>, ProblemHttpResult>> Login(
         LoginRequest request,
-        IAuthService authService,
+        ISender sender,
         CancellationToken cancellationToken)
     {
-        var result = await authService.LoginAsync(request, cancellationToken);
+        var result = await sender.Send(new LoginCommand(request.Email, request.Password), cancellationToken);
         return result.IsSuccess
             ? TypedResults.Ok(result.Value)
             : ApiResults.Problem(result);
@@ -34,10 +34,10 @@ internal sealed class AuthEndpoints : IEndpoint
 
     private static async Task<Results<NoContent, ProblemHttpResult>> Logout(
         LogoutRequest request,
-        IAuthService authService,
+        ISender sender,
         CancellationToken cancellationToken)
     {
-        var result = await authService.LogoutAsync(request, cancellationToken);
+        var result = await sender.Send(new LogoutCommand(request.RefreshToken), cancellationToken);
         return result.IsSuccess
             ? TypedResults.NoContent()
             : ApiResults.Problem(result);

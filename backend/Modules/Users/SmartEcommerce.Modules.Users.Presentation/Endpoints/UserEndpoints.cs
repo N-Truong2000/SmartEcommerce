@@ -33,20 +33,22 @@ internal sealed class UserEndpoints : IEndpoint
 
     private static async Task<Results<Created<UserResponse>, ProblemHttpResult>> Register(
         RegisterUserRequest request,
-        IUserService userService,
+        ISender sender,
         CancellationToken cancellationToken)
     {
-        var result = await userService.RegisterAsync(request, cancellationToken);
+        var result = await sender.Send(
+            new RegisterUserCommand(request.Email, request.Password, request.FirstName, request.LastName),
+            cancellationToken);
         return result.IsSuccess
             ? TypedResults.Created($"/api/v1/users/{result.Value.Id}", result.Value)
             : ApiResults.Problem(result);
     }
 
     private static async Task<Results<Ok<UserResponse>, ProblemHttpResult>> GetCurrentUser(
-        IUserService userService,
+        ISender sender,
         CancellationToken cancellationToken)
     {
-        var result = await userService.GetCurrentUserAsync(cancellationToken);
+        var result = await sender.Send(new GetCurrentUserQuery(), cancellationToken);
         return result.IsSuccess
             ? TypedResults.Ok(result.Value)
             : ApiResults.Problem(result);
@@ -54,10 +56,12 @@ internal sealed class UserEndpoints : IEndpoint
 
     private static async Task<Results<Ok<UserResponse>, ProblemHttpResult>> UpdateCurrentUserProfile(
         UpdateUserProfileRequest request,
-        IUserService userService,
+        ISender sender,
         CancellationToken cancellationToken)
     {
-        var result = await userService.UpdateCurrentUserProfileAsync(request, cancellationToken);
+        var result = await sender.Send(
+            new UpdateCurrentUserProfileCommand(request.FirstName, request.LastName),
+            cancellationToken);
         return result.IsSuccess
             ? TypedResults.Ok(result.Value)
             : ApiResults.Problem(result);
@@ -65,10 +69,10 @@ internal sealed class UserEndpoints : IEndpoint
 
     private static async Task<Results<Ok<UserResponse>, ProblemHttpResult>> GetById(
         Guid id,
-        IUserService userService,
+        ISender sender,
         CancellationToken cancellationToken)
     {
-        var result = await userService.GetByIdAsync(id, cancellationToken);
+        var result = await sender.Send(new GetUserByIdQuery(id), cancellationToken);
         return result.IsSuccess
             ? TypedResults.Ok(result.Value)
             : ApiResults.Problem(result);

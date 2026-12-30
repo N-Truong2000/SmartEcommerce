@@ -31,17 +31,22 @@ internal sealed class ProductEndpoints : IEndpoint
             .WithSummary("Delete a product");
     }
 
-    private static async Task<Ok<IReadOnlyList<ProductResponse>>> GetAll(
-        IProductService productService,
+    private static async Task<Results<Ok<IReadOnlyList<ProductResponse>>, ProblemHttpResult>> GetAll(
+        ISender sender,
         CancellationToken cancellationToken)
-        => TypedResults.Ok(await productService.GetAllAsync(cancellationToken));
+    {
+        var result = await sender.Send(new GetProductsQuery(), cancellationToken);
+        return result.IsSuccess
+            ? TypedResults.Ok(result.Value)
+            : ApiResults.Problem(result);
+    }
 
     private static async Task<Results<Ok<ProductResponse>, ProblemHttpResult>> GetById(
         Guid id,
-        IProductService productService,
+        ISender sender,
         CancellationToken cancellationToken)
     {
-        var result = await productService.GetByIdAsync(id, cancellationToken);
+        var result = await sender.Send(new GetProductByIdQuery(id), cancellationToken);
         return result.IsSuccess
             ? TypedResults.Ok(result.Value)
             : ApiResults.Problem(result);
@@ -49,10 +54,17 @@ internal sealed class ProductEndpoints : IEndpoint
 
     private static async Task<Results<Created<ProductResponse>, ProblemHttpResult>> Create(
         CreateProductRequest request,
-        IProductService productService,
+        ISender sender,
         CancellationToken cancellationToken)
     {
-        var result = await productService.CreateAsync(request, cancellationToken);
+        var result = await sender.Send(
+            new CreateProductCommand(
+                request.Name,
+                request.Sku,
+                request.Description,
+                request.Price,
+                request.StockQuantity),
+            cancellationToken);
         return result.IsSuccess
             ? TypedResults.Created($"/api/v1/products/{result.Value.Id}", result.Value)
             : ApiResults.Problem(result);
@@ -61,10 +73,18 @@ internal sealed class ProductEndpoints : IEndpoint
     private static async Task<Results<Ok<ProductResponse>, ProblemHttpResult>> Update(
         Guid id,
         UpdateProductRequest request,
-        IProductService productService,
+        ISender sender,
         CancellationToken cancellationToken)
     {
-        var result = await productService.UpdateAsync(id, request, cancellationToken);
+        var result = await sender.Send(
+            new UpdateProductCommand(
+                id,
+                request.Name,
+                request.Description,
+                request.Price,
+                request.StockQuantity,
+                request.IsActive),
+            cancellationToken);
         return result.IsSuccess
             ? TypedResults.Ok(result.Value)
             : ApiResults.Problem(result);
@@ -72,10 +92,10 @@ internal sealed class ProductEndpoints : IEndpoint
 
     private static async Task<Results<NoContent, ProblemHttpResult>> Delete(
         Guid id,
-        IProductService productService,
+        ISender sender,
         CancellationToken cancellationToken)
     {
-        var result = await productService.DeleteAsync(id, cancellationToken);
+        var result = await sender.Send(new DeleteProductCommand(id), cancellationToken);
         return result.IsSuccess
             ? TypedResults.NoContent()
             : ApiResults.Problem(result);

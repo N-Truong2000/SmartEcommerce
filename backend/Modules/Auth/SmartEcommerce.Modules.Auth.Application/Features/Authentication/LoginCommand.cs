@@ -1,12 +1,16 @@
 namespace SmartEcommerce.Modules.Auth.Application.Features.Authentication;
 
-public sealed class AuthService(
+public sealed record LoginCommand(
+    string Email,
+    string Password) : ICommand<AuthTokenResponse>;
+
+public sealed class LoginCommandHandler(
     IAuthIdentityProvider authIdentityProvider,
-    IUsersModuleApi usersModuleApi) : IAuthService
+    IUsersModuleApi usersModuleApi) : ICommandHandler<LoginCommand, AuthTokenResponse>
 {
-    public async Task<Result<AuthTokenResponse>> LoginAsync(
-        LoginRequest request,
-        CancellationToken cancellationToken = default)
+    public async Task<Result<AuthTokenResponse>> Handle(
+        LoginCommand request,
+        CancellationToken cancellationToken)
     {
         var normalizedEmail = request.Email.Trim().ToLowerInvariant();
         var user = await usersModuleApi.GetUserByEmailAsync(normalizedEmail, cancellationToken);
@@ -33,9 +37,4 @@ public sealed class AuthService(
             token.RefreshExpiresIn,
             token.TokenType);
     }
-
-    public Task<Result> LogoutAsync(
-        LogoutRequest request,
-        CancellationToken cancellationToken = default) =>
-        authIdentityProvider.LogoutAsync(request.RefreshToken.Trim(), cancellationToken);
 }
