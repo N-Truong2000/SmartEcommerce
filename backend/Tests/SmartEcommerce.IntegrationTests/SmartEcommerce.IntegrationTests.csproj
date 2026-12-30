@@ -9,6 +9,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Api\SmartEcommerce.Api\SmartEcommerce.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Auth\SmartEcommerce.Modules.Auth.Application\SmartEcommerce.Modules.Auth.Application.csproj" />
+    <ProjectReference Include="..\..\Modules\Auth\SmartEcommerce.Modules.Auth.Infrastructure\SmartEcommerce.Modules.Auth.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Products\SmartEcommerce.Modules.Products.Application\SmartEcommerce.Modules.Products.Application.csproj" />
     <ProjectReference Include="..\..\Modules\Products\SmartEcommerce.Modules.Products.Infrastructure\SmartEcommerce.Modules.Products.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Users\SmartEcommerce.Modules.Users.Application\SmartEcommerce.Modules.Users.Application.csproj" />

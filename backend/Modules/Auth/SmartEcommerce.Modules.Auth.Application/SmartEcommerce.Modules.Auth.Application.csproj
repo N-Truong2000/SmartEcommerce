@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\SmartEcommerce.Common.Application\SmartEcommerce.Common.Application.csproj" />
+    <ProjectReference Include="..\..\Users\SmartEcommerce.Modules.Users.Contracts\SmartEcommerce.Modules.Users.Contracts.csproj" />
+    <ProjectReference Include="..\SmartEcommerce.Modules.Auth.Contracts\SmartEcommerce.Modules.Auth.Contracts.csproj" />
+    <ProjectReference Include="..\SmartEcommerce.Modules.Auth.Domain\SmartEcommerce.Modules.Auth.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+  </ItemGroup>
+
+</Project>

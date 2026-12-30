@@ -1,5 +1,8 @@
 using System.Reflection;
 using NetArchTest.Rules;
+using SmartEcommerce.Modules.Auth.Application.Features.Authentication;
+using SmartEcommerce.Modules.Auth.Domain;
+using SmartEcommerce.Modules.Auth.Infrastructure;
 using SmartEcommerce.Modules.Products.Application.Features.Products;
 using SmartEcommerce.Modules.Products.Domain.Products;
 using SmartEcommerce.Modules.Products.Infrastructure;
@@ -12,6 +15,14 @@ namespace SmartEcommerce.ArchitectureTests.Modules;
 
 public sealed class ModuleBoundaryTests
 {
+    private static readonly Assembly[] AuthAssemblies =
+    [
+        typeof(AuthErrors).Assembly,
+        typeof(IAuthService).Assembly,
+        SmartEcommerce.Modules.Auth.Presentation.AssemblyReference.Assembly,
+        typeof(AuthModule).Assembly
+    ];
+
     private static readonly Assembly[] ProductsAssemblies =
     [
         typeof(Product).Assembly,
@@ -61,6 +72,29 @@ public sealed class ModuleBoundaryTests
         var result = Types.InAssemblies(UsersAssemblies)
             .Should()
             .NotHaveDependencyOnAny(forbiddenProductsNamespaces)
+            .GetResult();
+
+        Assert.True(result.IsSuccessful, $"Violating types: {string.Join(", ", result.FailingTypeNames ?? [])}");
+    }
+
+    [Fact]
+    public void AuthModule_ShouldNotReferenceUsersOrProductsModuleInternals()
+    {
+        string[] forbiddenNamespaces =
+        [
+            "SmartEcommerce.Modules.Users.Domain",
+            "SmartEcommerce.Modules.Users.Application",
+            "SmartEcommerce.Modules.Users.Presentation",
+            "SmartEcommerce.Modules.Users.Infrastructure",
+            "SmartEcommerce.Modules.Products.Domain",
+            "SmartEcommerce.Modules.Products.Application",
+            "SmartEcommerce.Modules.Products.Presentation",
+            "SmartEcommerce.Modules.Products.Infrastructure"
+        ];
+
+        var result = Types.InAssemblies(AuthAssemblies)
+            .Should()
+            .NotHaveDependencyOnAny(forbiddenNamespaces)
             .GetResult();
 
         Assert.True(result.IsSuccessful, $"Violating types: {string.Join(", ", result.FailingTypeNames ?? [])}");

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using SmartEcommerce.Modules.Auth.Application.Abstractions;
 using SmartEcommerce.Modules.Products.Infrastructure.Persistence;
 using SmartEcommerce.Modules.Users.Application.Abstractions;
 using SmartEcommerce.Modules.Users.Infrastructure.Persistence;
@@ -33,6 +34,9 @@ public sealed class SmartEcommerceWebApplicationFactory : WebApplicationFactory<
 
             services.RemoveAll<IIdentityProviderService>();
             services.AddSingleton<IIdentityProviderService, FakeIdentityProviderService>();
+
+            services.RemoveAll<IAuthIdentityProvider>();
+            services.AddSingleton<IAuthIdentityProvider, FakeAuthIdentityProvider>();
 
             services.AddAuthentication(options =>
             {

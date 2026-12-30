@@ -1,44 +1,42 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
-
-interface WeatherForecast {
-  date: string;
-  temperatureC: number;
-  temperatureF: number;
-  summary: string | null;
-}
+import { AuthService } from './auth/auth.service';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, FormsModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App implements OnInit {
-  private readonly http = inject(HttpClient);
+export class App {
+  protected readonly authService = inject(AuthService);
 
   protected readonly title = signal('SmartEcommerce');
-  protected readonly forecasts = signal<WeatherForecast[]>([]);
-  protected readonly loading = signal(true);
-  protected readonly error = signal<string | null>(null);
+  protected email = '';
+  protected password = '';
+  protected readonly formError = signal<string | null>(null);
 
-  ngOnInit(): void {
-    this.loadForecasts();
-  }
+  protected onLogin(): void {
+    const trimmedEmail = this.email.trim();
+    if (!trimmedEmail || !this.password) {
+      this.formError.set('Vui lòng nhập đầy đủ email và mật khẩu.');
+      return;
+    }
 
-  protected loadForecasts(): void {
-    this.loading.set(true);
-    this.error.set(null);
-    this.http.get<WeatherForecast[]>('/api/weatherforecast').subscribe({
-      next: (data) => {
-        this.forecasts.set(data);
-        this.loading.set(false);
+    this.formError.set(null);
+    this.authService.login({ email: trimmedEmail, password: this.password }).subscribe({
+      next: () => {
+        this.password = '';
       },
       error: () => {
-        this.error.set('Không thể kết nối tới Backend API (/api/weatherforecast). Hãy đảm bảo Aspire AppHost đang chạy.');
-        this.loading.set(false);
+        // Error message is already stored in authService.error()
       },
     });
+  }
+
+  protected onLogout(): void {
+    this.formError.set(null);
+    this.authService.logout().subscribe();
   }
 }

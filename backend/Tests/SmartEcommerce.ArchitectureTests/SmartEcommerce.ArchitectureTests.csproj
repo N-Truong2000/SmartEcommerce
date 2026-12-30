@@ -12,6 +12,11 @@
     <ProjectReference Include="..\..\Common\SmartEcommerce.Common.Application\SmartEcommerce.Common.Application.csproj" />
     <ProjectReference Include="..\..\Common\SmartEcommerce.Common.Infrastructure\SmartEcommerce.Common.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Common\SmartEcommerce.Common.Presentation\SmartEcommerce.Common.Presentation.csproj" />
+    <ProjectReference Include="..\..\Modules\Auth\SmartEcommerce.Modules.Auth.Contracts\SmartEcommerce.Modules.Auth.Contracts.csproj" />
+    <ProjectReference Include="..\..\Modules\Auth\SmartEcommerce.Modules.Auth.Domain\SmartEcommerce.Modules.Auth.Domain.csproj" />
+    <ProjectReference Include="..\..\Modules\Auth\SmartEcommerce.Modules.Auth.Application\SmartEcommerce.Modules.Auth.Application.csproj" />
+    <ProjectReference Include="..\..\Modules\Auth\SmartEcommerce.Modules.Auth.Presentation\SmartEcommerce.Modules.Auth.Presentation.csproj" />
+    <ProjectReference Include="..\..\Modules\Auth\SmartEcommerce.Modules.Auth.Infrastructure\SmartEcommerce.Modules.Auth.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Products\SmartEcommerce.Modules.Products.Contracts\SmartEcommerce.Modules.Products.Contracts.csproj" />
     <ProjectReference Include="..\..\Modules\Products\SmartEcommerce.Modules.Products.Domain\SmartEcommerce.Modules.Products.Domain.csproj" />
     <ProjectReference Include="..\..\Modules\Products\SmartEcommerce.Modules.Products.Application\SmartEcommerce.Modules.Products.Application.csproj" />

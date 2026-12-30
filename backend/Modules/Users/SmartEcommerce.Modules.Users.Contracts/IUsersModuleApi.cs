@@ -12,4 +12,5 @@ public interface IUsersModuleApi
 {
     Task<UserContract?> GetUserByIdAsync(Guid id, CancellationToken cancellationToken = default);
     Task<UserContract?> GetUserByIdentityIdAsync(string identityId, CancellationToken cancellationToken = default);
+    Task<UserContract?> GetUserByEmailAsync(string email, CancellationToken cancellationToken = default);
 }

@@ -9,6 +9,7 @@ public sealed class KeycloakOptions
     public bool RequireHttpsMetadata { get; set; }
     public string AdminUrl { get; set; } = string.Empty;
     public string TokenUrl { get; set; } = string.Empty;
+    public string LogoutUrl { get; set; } = string.Empty;
     public string ConfidentialClientId { get; set; } = string.Empty;
     public string ConfidentialClientSecret { get; set; } = string.Empty;
 
@@ -22,6 +23,18 @@ public sealed class KeycloakOptions
         return string.IsNullOrWhiteSpace(Authority)
             ? string.Empty
             : $"{Authority.TrimEnd('/')}/protocol/openid-connect/token";
+    }
+
+    public string ResolveLogoutUrl()
+    {
+        if (!string.IsNullOrWhiteSpace(LogoutUrl))
+        {
+            return LogoutUrl;
+        }
+
+        return string.IsNullOrWhiteSpace(Authority)
+            ? string.Empty
+            : $"{Authority.TrimEnd('/')}/protocol/openid-connect/logout";
     }
 
     public string ResolveAdminUsersUrl()

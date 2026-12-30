@@ -1,8 +1,10 @@
 using Hangfire;
 using Scalar.AspNetCore;
+using SmartEcommerce.Api.OpenApi;
 using SmartEcommerce.Common.Application;
 using SmartEcommerce.Common.Infrastructure;
 using SmartEcommerce.Common.Presentation.Endpoints;
+using SmartEcommerce.Modules.Auth.Infrastructure;
 using SmartEcommerce.Modules.Products.Infrastructure;
 using SmartEcommerce.Modules.Products.Infrastructure.Persistence;
 using SmartEcommerce.Modules.Users.Infrastructure;
@@ -18,6 +20,7 @@ builder.Services.AddCommonApplication();
 builder.Services.AddCommonInfrastructure(builder.Configuration);
 
 // Business Modules
+builder.Services.AddAuthModule(builder.Configuration);
 builder.Services.AddProductsModule(builder.Configuration);
 builder.Services.AddUsersModule(builder.Configuration);
 
@@ -26,7 +29,10 @@ builder.Services.AddEndpoints(typeof(Program).Assembly);
 
 // Problem details & OpenAPI (Scalar)
 builder.Services.AddProblemDetails();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer<BearerSecuritySchemeTransformer>();
+});
 
 var app = builder.Build();
 
@@ -40,7 +46,9 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference(options =>
     {
-        options.WithTitle("SmartEcommerce API");
+        options
+            .WithTitle("SmartEcommerce API")
+            .AddPreferredSecuritySchemes("Bearer");
     });
 }
 
@@ -63,7 +71,7 @@ app.MapGet("/", () => Results.Ok(new
     Docs = "/scalar",
     OpenApi = "/openapi/v1.json",
     Hangfire = "/hangfire",
-    Modules = new[] { "Products", "Users" }
+    Modules = new[] { "Auth", "Products", "Users" }
 }))
 .WithTags("Meta")
 .WithName("GetApiInfo");

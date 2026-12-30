@@ -37,4 +37,22 @@ internal sealed class UsersModuleApi(IUsersDbContext dbContext) : IUsersModuleAp
                 u.IsActive))
             .FirstOrDefaultAsync(cancellationToken);
     }
+
+    public async Task<UserContract?> GetUserByEmailAsync(
+        string email,
+        CancellationToken cancellationToken = default)
+    {
+        var normalizedEmail = email.Trim().ToLowerInvariant();
+        return await dbContext.Users
+            .AsNoTracking()
+            .Where(u => u.Email == normalizedEmail)
+            .Select(u => new UserContract(
+                u.Id,
+                u.IdentityId,
+                u.Email,
+                u.FirstName,
+                u.LastName,
+                u.IsActive))
+            .FirstOrDefaultAsync(cancellationToken);
+    }
 }

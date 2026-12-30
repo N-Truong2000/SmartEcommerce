@@ -17,6 +17,9 @@ public sealed class KeycloakOptionsTests
             "http://localhost:8080/realms/smartecommerce/protocol/openid-connect/token",
             options.ResolveTokenUrl());
         Assert.Equal(
+            "http://localhost:8080/realms/smartecommerce/protocol/openid-connect/logout",
+            options.ResolveLogoutUrl());
+        Assert.Equal(
             "http://localhost:8080/admin/realms/smartecommerce/users",
             options.ResolveAdminUsersUrl());
     }
@@ -28,12 +31,16 @@ public sealed class KeycloakOptionsTests
         {
             Authority = "http://localhost:8080/realms/smartecommerce",
             TokenUrl = "http://keycloak:8080/realms/custom/protocol/openid-connect/token",
+            LogoutUrl = "http://keycloak:8080/realms/custom/protocol/openid-connect/logout",
             AdminUrl = "http://keycloak:8080/admin/realms/custom/users/"
         };
 
         Assert.Equal(
             "http://keycloak:8080/realms/custom/protocol/openid-connect/token",
             options.ResolveTokenUrl());
+        Assert.Equal(
+            "http://keycloak:8080/realms/custom/protocol/openid-connect/logout",
+            options.ResolveLogoutUrl());
         Assert.Equal(
             "http://keycloak:8080/admin/realms/custom/users",
             options.ResolveAdminUsersUrl());
