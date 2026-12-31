@@ -7,7 +7,25 @@ builder.Services
     .AddApplicationModules(builder.Configuration)
     .AddApiVersioningConfiguration()
     .AddOpenApiAndScalar(builder.Configuration)
-    .AddProblemDetails();
+    .AddProblemDetails(options =>
+    {
+        options.CustomizeProblemDetails = context =>
+        {
+            if (!builder.Environment.IsDevelopment())
+            {
+                return;
+            }
+
+            var exception = context.Exception
+                ?? context.HttpContext.Features.Get<IExceptionHandlerFeature>()?.Error;
+
+            if (exception is not null)
+            {
+                context.ProblemDetails.Detail = exception.Message;
+                context.ProblemDetails.Extensions["exceptionType"] = exception.GetType().FullName;
+            }
+        };
+    });
 
 var app = builder.Build();
 

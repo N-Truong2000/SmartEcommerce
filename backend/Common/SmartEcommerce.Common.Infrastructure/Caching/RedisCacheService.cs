@@ -8,7 +8,7 @@ internal sealed class RedisCacheService(IDistributedCache cache) : ICacheService
                                       CancellationToken cancellationToken = default)
     {
         var payload = await cache.GetStringAsync(key, cancellationToken);
-        return string.IsNullOrEmpty(payload)
+        return payload.IsNullOrEmpty()
             ? default
             : JsonSerializer.Deserialize<T>(payload, SerializerOptions);
     }

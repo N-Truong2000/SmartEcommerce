@@ -9,7 +9,7 @@ public sealed class GetCurrentUserQueryHandler(IUsersDbContext dbContext,
     public async Task<Result<UserResponse>> Handle(GetCurrentUserQuery request,
                                                    CancellationToken cancellationToken)
     {
-        if (!currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(currentUser.IdentityId))
+        if (!currentUser.IsAuthenticated || currentUser.IdentityId.IsNullOrWhiteSpace())
         {
             return UserErrors.Unauthorized;
         }
@@ -21,13 +21,13 @@ public sealed class GetCurrentUserQueryHandler(IUsersDbContext dbContext,
         if (user is null)
         {
             // Just-in-time provisioning when a user authenticates directly via Keycloak
-            var email = !string.IsNullOrWhiteSpace(currentUser.Email)
+            var email = currentUser.Email.IsNotNullOrWhiteSpace()
                 ? currentUser.Email
                 : $"{currentUser.Username ?? identityId}@keycloak.local";
-            var firstName = !string.IsNullOrWhiteSpace(currentUser.FirstName)
+            var firstName = currentUser.FirstName.IsNotNullOrWhiteSpace()
                 ? currentUser.FirstName
                 : currentUser.Username ?? "User";
-            var lastName = !string.IsNullOrWhiteSpace(currentUser.LastName)
+            var lastName = currentUser.LastName.IsNotNullOrWhiteSpace()
                 ? currentUser.LastName
                 : "-";
 

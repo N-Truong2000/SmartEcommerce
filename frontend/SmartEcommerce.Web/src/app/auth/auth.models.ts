@@ -3,6 +3,17 @@ export interface LoginRequest {
   password: string;
 }
 
+export interface AuthorizationUrlResponse {
+  authorizationUrl: string;
+  state: string;
+}
+
+export interface AuthorizationCodeLoginRequest {
+  code: string;
+  redirectUri: string;
+  codeVerifier?: string | null;
+}
+
 export interface LogoutRequest {
   refreshToken: string;
 }

@@ -8,7 +8,7 @@ internal static class HangfireExtensions
             ?? app.Configuration.GetConnectionString("smartecommercedb")
             ?? app.Configuration.GetConnectionString("DefaultConnection");
 
-        if (!string.IsNullOrWhiteSpace(hangfireConnection))
+        if (hangfireConnection.IsNotNullOrWhiteSpace())
         {
             app.UseHangfireDashboard("/hangfire");
         }

@@ -11,7 +11,7 @@ public sealed class UpdateCurrentUserProfileCommandHandler(IUsersDbContext dbCon
     public async Task<Result<UserResponse>> Handle(UpdateCurrentUserProfileCommand request,
                                                    CancellationToken cancellationToken)
     {
-        if (!currentUser.IsAuthenticated || string.IsNullOrWhiteSpace(currentUser.IdentityId))
+        if (!currentUser.IsAuthenticated || currentUser.IdentityId.IsNullOrWhiteSpace())
         {
             return UserErrors.Unauthorized;
         }

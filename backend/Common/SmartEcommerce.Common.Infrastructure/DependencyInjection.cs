@@ -10,7 +10,7 @@ public static class DependencyInjection
 
         // Redis distributed cache (fallback to in-memory cache when Redis is not configured)
         var redisConnection = configuration.GetConnectionString("redis");
-        if (!string.IsNullOrWhiteSpace(redisConnection))
+        if (redisConnection.IsNotNullOrWhiteSpace())
         {
             services.AddStackExchangeRedisCache(options =>
             {
@@ -32,7 +32,7 @@ public static class DependencyInjection
         var hangfireConnection = configuration.GetConnectionString("hangfiredb")
             ?? postgresConnection;
 
-        if (!string.IsNullOrWhiteSpace(hangfireConnection))
+        if (hangfireConnection.IsNotNullOrWhiteSpace())
         {
             services.AddHangfire(config => config
                 .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)

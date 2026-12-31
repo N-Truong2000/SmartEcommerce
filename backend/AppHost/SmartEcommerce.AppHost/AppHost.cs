@@ -3,7 +3,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 // Infrastructure
 var postgres = builder.AddPostgresInfrastructure();
 var redis = builder.AddRedisInfrastructure();
-var keycloak = builder.AddKeycloakInfrastructure();
+var keycloak = builder.AddKeycloakInfrastructure(postgres.KeycloakDb);
 var sqlServer = builder.AddSqlServerInfrastructure();
 
 // Services

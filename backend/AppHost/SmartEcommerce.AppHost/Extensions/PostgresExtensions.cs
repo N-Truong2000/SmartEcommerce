@@ -2,7 +2,8 @@ namespace SmartEcommerce.AppHost.Extensions;
 
 internal sealed record PostgresResources(IResourceBuilder<PostgresServerResource> Server,
                                          IResourceBuilder<PostgresDatabaseResource> AppDb,
-                                         IResourceBuilder<PostgresDatabaseResource> HangfireDb);
+                                         IResourceBuilder<PostgresDatabaseResource> HangfireDb,
+                                         IResourceBuilder<PostgresDatabaseResource> KeycloakDb);
 
 internal static class PostgresExtensions
 {
@@ -17,7 +18,8 @@ internal static class PostgresExtensions
 
         var appDb = postgres.AddDatabase("smartecommercedb");
         var hangfireDb = postgres.AddDatabase("hangfiredb");
+        var keycloakDb = postgres.AddDatabase("keycloakdb");
 
-        return new PostgresResources(postgres, appDb, hangfireDb);
+        return new PostgresResources(postgres, appDb, hangfireDb, keycloakDb);
     }
 }

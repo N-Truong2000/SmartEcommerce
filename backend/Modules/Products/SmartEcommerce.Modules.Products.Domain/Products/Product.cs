@@ -20,12 +20,12 @@ public sealed class Product : BaseEntity
                                          int stockQuantity,
                                          DateTimeOffset createdAtUtc)
     {
-        if (string.IsNullOrWhiteSpace(name))
+        if (name.IsNullOrWhiteSpace())
         {
             return ProductErrors.InvalidName;
         }
 
-        if (string.IsNullOrWhiteSpace(sku))
+        if (sku.IsNullOrWhiteSpace())
         {
             return ProductErrors.InvalidSku;
         }
@@ -63,7 +63,7 @@ public sealed class Product : BaseEntity
                          bool isActive,
                          DateTimeOffset updatedAtUtc)
     {
-        if (string.IsNullOrWhiteSpace(name))
+        if (name.IsNullOrWhiteSpace())
         {
             return Result.Failure(ProductErrors.InvalidName);
         }

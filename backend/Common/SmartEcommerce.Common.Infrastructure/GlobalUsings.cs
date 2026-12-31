@@ -16,6 +16,7 @@ global using SmartEcommerce.Common.Application.EventBus;
 global using SmartEcommerce.Common.Application.Jobs;
 global using SmartEcommerce.Common.Domain.Entities;
 global using SmartEcommerce.Common.Domain.Events;
+global using SmartEcommerce.Common.Domain.Extensions;
 global using SmartEcommerce.Common.Infrastructure.Auth;
 global using SmartEcommerce.Common.Infrastructure.Caching;
 global using SmartEcommerce.Common.Infrastructure.Clock;

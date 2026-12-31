@@ -6,6 +6,7 @@ internal static class WolverineExtensions
     {
         builder.Host.UseWolverine(options =>
         {
+            options.CodeGeneration.TypeLoadMode = TypeLoadMode.Dynamic;
             options.ServiceLocationPolicy = ServiceLocationPolicy.AlwaysAllowed;
             options.Discovery.IncludeAssembly(typeof(SmartEcommerce.Modules.Auth.Application.DependencyInjection).Assembly);
             options.Discovery.IncludeAssembly(typeof(SmartEcommerce.Modules.Products.Application.DependencyInjection).Assembly);
@@ -14,8 +15,13 @@ internal static class WolverineExtensions
             var postgresConnection = builder.Configuration.GetConnectionString("smartecommercedb")
                 ?? builder.Configuration.GetConnectionString("DefaultConnection");
 
-            if (!string.IsNullOrWhiteSpace(postgresConnection))
+            if (postgresConnection.IsNotNullOrWhiteSpace())
             {
+                if (builder.Environment.IsDevelopment())
+                {
+                    options.AutoBuildMessageStorageOnStartup = AutoCreate.CreateOrUpdate;
+                }
+
                 options.PersistMessagesWithPostgresql(postgresConnection, schemaName: "wolverine");
                 options.UseEntityFrameworkCoreTransactions();
                 options.Policies.UseDurableLocalQueues();

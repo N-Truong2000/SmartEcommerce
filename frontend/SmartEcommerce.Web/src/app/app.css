@@ -7,7 +7,7 @@
 }
 
 .container {
-  max-width: 860px;
+  max-width: 920px;
   margin: 0 auto;
   padding: 40px 20px;
 }
@@ -38,14 +38,64 @@ h1 {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-.auth-card {
-  max-width: 440px;
-  margin: 24px auto;
+.auth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
 .card h2 {
-  margin: 0 0 16px;
+  margin: 0;
   font-size: 18px;
+}
+
+.card-description {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.card-description code {
+  background: #f3f4f6;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-stable {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-deprecated {
+  background: #fef3c7;
+  color: #92400e;
 }
 
 .auth-form {
@@ -100,6 +150,19 @@ h1 {
   color: #fff;
 }
 
+.btn-primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.btn-keycloak {
+  background: #4f46e5;
+  color: #fff;
+}
+
+.btn-keycloak:hover:not(:disabled) {
+  background: #4338ca;
+}
+
 .btn-secondary {
   background: #e5e7eb;
   color: #111827;
@@ -119,7 +182,7 @@ h1 {
   display: grid;
   grid-template-columns: 140px 1fr;
   gap: 10px 16px;
-  margin: 0;
+  margin: 16px 0 0;
 }
 
 .profile-grid dt {

@@ -20,8 +20,9 @@ internal static class OpenApiExtensions
             services.AddOpenApi(documentName, options =>
             {
                 options.AddDocumentTransformer<SecuritySchemesDocumentTransformer>();
+                options.AddOperationTransformer<StabilityLevelOperationTransformer>();
                 options.ShouldInclude = description =>
-                    string.Equals(description.GroupName, documentName, StringComparison.OrdinalIgnoreCase);
+                    description.GroupName.EqualsIgnoreCase(documentName);
             });
         }
 

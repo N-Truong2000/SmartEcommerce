@@ -10,8 +10,8 @@ internal sealed class KeycloakIdentityProviderService(KeycloakAdminClient keyclo
     public async Task<Result<string>> RegisterUserAsync(IdentityRegistrationModel user,
                                                         CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(_options.ConfidentialClientId) ||
-            string.IsNullOrWhiteSpace(_options.ConfidentialClientSecret))
+        if (_options.ConfidentialClientId.IsNullOrWhiteSpace() ||
+            _options.ConfidentialClientSecret.IsNullOrWhiteSpace())
         {
             return UserErrors.IdentityProviderFailure(
                 "Keycloak admin credentials (Keycloak:ConfidentialClientId and Keycloak:ConfidentialClientSecret) are not configured.");

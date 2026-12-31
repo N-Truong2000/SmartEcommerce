@@ -22,5 +22,6 @@ global using SmartEcommerce.Modules.Users.Contracts.Events;
 global using SmartEcommerce.Modules.Users.Contracts;
 global using SmartEcommerce.Modules.Users.Domain.Users;
 global using SmartEcommerce.Modules.Users.Infrastructure.Persistence;
+global using System.Text;
 global using Wolverine;
 global using Xunit;

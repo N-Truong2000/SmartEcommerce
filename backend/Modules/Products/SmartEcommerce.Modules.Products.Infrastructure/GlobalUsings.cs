@@ -4,6 +4,7 @@ global using Microsoft.EntityFrameworkCore;
 global using Microsoft.Extensions.Configuration;
 global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.Extensions.Logging;
+global using SmartEcommerce.Common.Domain.Extensions;
 global using SmartEcommerce.Common.Infrastructure.Outbox;
 global using SmartEcommerce.Common.Presentation.Endpoints;
 global using SmartEcommerce.Modules.Products.Application.Abstractions;

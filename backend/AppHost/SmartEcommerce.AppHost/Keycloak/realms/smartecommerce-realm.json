@@ -1,0 +1,67 @@
+{
+  "realm": "smartecommerce",
+  "enabled": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin"
+      },
+      {
+        "name": "customer"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "smartecommerce-confidential-client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "CN2IV8zaLeJ7CjG8HsxrqncecTmbw41hOwioVBY3DdYqLpe4pNqOfbwVsNy7ia2WtcPA1hdUAOrjymeONl9wIN",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "redirectUris": [
+        "http://localhost:4200/*",
+        "https://localhost:5001/*",
+        "http://localhost:5456/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200",
+        "https://localhost:5001",
+        "http://localhost:5456",
+        "+"
+      ],
+      "protocolMappers": [
+        {
+          "name": "smartecommerce-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "smartecommerce-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-smartecommerce-confidential-client",
+      "enabled": true,
+      "serviceAccountClientId": "smartecommerce-confidential-client",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users",
+          "query-users"
+        ]
+      }
+    }
+  ]
+}

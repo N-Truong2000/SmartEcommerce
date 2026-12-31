@@ -18,7 +18,7 @@ internal sealed class KeycloakAuthDelegatingHandler(IOptions<KeycloakOptions> op
     private async Task<string> GetAccessTokenAsync(CancellationToken cancellationToken)
     {
         var tokenUrl = _options.ResolveTokenUrl();
-        if (string.IsNullOrWhiteSpace(tokenUrl))
+        if (tokenUrl.IsNullOrWhiteSpace())
         {
             throw new InvalidOperationException("Keycloak TokenUrl or Authority is not configured.");
         }
@@ -40,7 +40,7 @@ internal sealed class KeycloakAuthDelegatingHandler(IOptions<KeycloakOptions> op
         response.EnsureSuccessStatusCode();
 
         var tokenResponse = await response.Content.ReadFromJsonAsync<KeycloakTokenResponse>(cancellationToken);
-        if (tokenResponse is null || string.IsNullOrWhiteSpace(tokenResponse.AccessToken))
+        if (tokenResponse is null || tokenResponse.AccessToken.IsNullOrWhiteSpace())
         {
             throw new InvalidOperationException("Failed to deserialize access token from Keycloak.");
         }

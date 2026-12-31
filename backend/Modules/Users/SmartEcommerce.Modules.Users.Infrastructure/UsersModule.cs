@@ -11,7 +11,7 @@ public static class UsersModule
         var postgresConnection = configuration.GetConnectionString("smartecommercedb")
             ?? configuration.GetConnectionString("DefaultConnection");
 
-        if (!string.IsNullOrWhiteSpace(postgresConnection))
+        if (postgresConnection.IsNotNullOrWhiteSpace())
         {
             services.AddDbContextWithWolverineIntegration<UsersDbContext>(options =>
                 options.UseNpgsql(postgresConnection, npgsql =>

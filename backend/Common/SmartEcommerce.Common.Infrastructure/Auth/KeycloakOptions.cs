@@ -8,43 +8,56 @@ public sealed class KeycloakOptions
     public string Audience { get; set; } = "smartecommerce-api";
     public bool RequireHttpsMetadata { get; set; }
     public string AdminUrl { get; set; } = string.Empty;
+    public string AuthorizationUrl { get; set; } = string.Empty;
     public string TokenUrl { get; set; } = string.Empty;
     public string LogoutUrl { get; set; } = string.Empty;
     public string ConfidentialClientId { get; set; } = string.Empty;
     public string ConfidentialClientSecret { get; set; } = string.Empty;
 
+    public string ResolveAuthorizationUrl()
+    {
+        if (AuthorizationUrl.IsNotNullOrWhiteSpace())
+        {
+            return AuthorizationUrl;
+        }
+
+        return Authority.IsNullOrWhiteSpace()
+            ? string.Empty
+            : $"{Authority.TrimEnd('/')}/protocol/openid-connect/auth";
+    }
+
     public string ResolveTokenUrl()
     {
-        if (!string.IsNullOrWhiteSpace(TokenUrl))
+        if (TokenUrl.IsNotNullOrWhiteSpace())
         {
             return TokenUrl;
         }
 
-        return string.IsNullOrWhiteSpace(Authority)
+        return Authority.IsNullOrWhiteSpace()
             ? string.Empty
             : $"{Authority.TrimEnd('/')}/protocol/openid-connect/token";
     }
 
     public string ResolveLogoutUrl()
     {
-        if (!string.IsNullOrWhiteSpace(LogoutUrl))
+        if (LogoutUrl.IsNotNullOrWhiteSpace())
         {
             return LogoutUrl;
         }
 
-        return string.IsNullOrWhiteSpace(Authority)
+        return Authority.IsNullOrWhiteSpace()
             ? string.Empty
             : $"{Authority.TrimEnd('/')}/protocol/openid-connect/logout";
     }
 
     public string ResolveAdminUsersUrl()
     {
-        if (!string.IsNullOrWhiteSpace(AdminUrl))
+        if (AdminUrl.IsNotNullOrWhiteSpace())
         {
             return AdminUrl.TrimEnd('/');
         }
 
-        if (string.IsNullOrWhiteSpace(Authority))
+        if (Authority.IsNullOrWhiteSpace())
         {
             return string.Empty;
         }

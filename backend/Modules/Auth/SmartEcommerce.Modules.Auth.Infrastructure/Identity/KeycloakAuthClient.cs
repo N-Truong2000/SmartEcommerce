@@ -9,7 +9,7 @@ internal sealed class KeycloakAuthClient(HttpClient httpClient,
                                                          CancellationToken cancellationToken = default)
     {
         var tokenUrl = _options.ResolveTokenUrl();
-        if (string.IsNullOrWhiteSpace(tokenUrl))
+        if (tokenUrl.IsNullOrWhiteSpace())
         {
             return AuthErrors.IdentityProviderFailure("Keycloak TokenUrl or Authority is not configured.");
         }
@@ -24,6 +24,51 @@ internal sealed class KeycloakAuthClient(HttpClient httpClient,
             new("scope", "openid profile email")
         };
 
+        return await SendTokenRequestAsync(
+            tokenUrl,
+            parameters,
+            AuthErrors.InvalidCredentials,
+            "login",
+            cancellationToken);
+    }
+
+    public async Task<Result<AuthTokenModel>> ExchangeAuthorizationCodeAsync(AuthCodeExchangeModel request,
+                                                                           CancellationToken cancellationToken = default)
+    {
+        var tokenUrl = _options.ResolveTokenUrl();
+        if (tokenUrl.IsNullOrWhiteSpace())
+        {
+            return AuthErrors.IdentityProviderFailure("Keycloak TokenUrl or Authority is not configured.");
+        }
+
+        var parameters = new List<KeyValuePair<string, string>>
+        {
+            new("grant_type", "authorization_code"),
+            new("client_id", _options.ConfidentialClientId),
+            new("client_secret", _options.ConfidentialClientSecret),
+            new("code", request.Code),
+            new("redirect_uri", request.RedirectUri)
+        };
+
+        if (request.CodeVerifier.IsNotNullOrWhiteSpace())
+        {
+            parameters.Add(new("code_verifier", request.CodeVerifier));
+        }
+
+        return await SendTokenRequestAsync(
+            tokenUrl,
+            parameters,
+            AuthErrors.InvalidAuthorizationCode,
+            "authorization code exchange",
+            cancellationToken);
+    }
+
+    private async Task<Result<AuthTokenModel>> SendTokenRequestAsync(string tokenUrl,
+                                                                     IEnumerable<KeyValuePair<string, string>> parameters,
+                                                                     Error invalidGrantError,
+                                                                     string operationName,
+                                                                     CancellationToken cancellationToken)
+    {
         using var request = new HttpRequestMessage(HttpMethod.Post, tokenUrl)
         {
             Content = new FormUrlEncodedContent(parameters)
@@ -34,28 +79,28 @@ internal sealed class KeycloakAuthClient(HttpClient httpClient,
         if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.BadRequest)
         {
             var errorBody = await TryReadErrorAsync(response, cancellationToken);
-            if (string.Equals(errorBody?.Error, "invalid_grant", StringComparison.OrdinalIgnoreCase))
+            if (errorBody is not null && errorBody.Error.EqualsIgnoreCase("invalid_grant"))
             {
-                return AuthErrors.InvalidCredentials;
+                return invalidGrantError;
             }
 
-            if (!string.IsNullOrWhiteSpace(errorBody?.ErrorDescription))
+            if (errorBody is not null && errorBody.ErrorDescription.IsNotNullOrWhiteSpace())
             {
                 return AuthErrors.IdentityProviderFailure(
                     $"Keycloak error ({errorBody.Error}): {errorBody.ErrorDescription}");
             }
 
-            return AuthErrors.InvalidCredentials;
+            return invalidGrantError;
         }
 
         if (!response.IsSuccessStatusCode)
         {
             return AuthErrors.IdentityProviderFailure(
-                $"Keycloak login failed with status code {(int)response.StatusCode}.");
+                $"Keycloak {operationName} failed with status code {(int)response.StatusCode}.");
         }
 
         var tokenResponse = await response.Content.ReadFromJsonAsync<KeycloakAuthTokenResponse>(cancellationToken);
-        if (tokenResponse is null || string.IsNullOrWhiteSpace(tokenResponse.AccessToken))
+        if (tokenResponse is null || tokenResponse.AccessToken.IsNullOrWhiteSpace())
         {
             return AuthErrors.IdentityProviderFailure("Failed to deserialize access token from Keycloak.");
         }
@@ -72,7 +117,7 @@ internal sealed class KeycloakAuthClient(HttpClient httpClient,
                                           CancellationToken cancellationToken = default)
     {
         var logoutUrl = _options.ResolveLogoutUrl();
-        if (string.IsNullOrWhiteSpace(logoutUrl))
+        if (logoutUrl.IsNullOrWhiteSpace())
         {
             return Result.Failure(AuthErrors.IdentityProviderFailure("Keycloak LogoutUrl or Authority is not configured."));
         }

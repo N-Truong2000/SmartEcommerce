@@ -18,7 +18,7 @@ public static class AuthenticationExtensions
             .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
             {
-                if (!string.IsNullOrWhiteSpace(keycloak.Authority))
+                if (keycloak.Authority.IsNotNullOrWhiteSpace())
                 {
                     options.Authority = keycloak.Authority;
                 }

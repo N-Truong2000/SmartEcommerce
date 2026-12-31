@@ -31,6 +31,72 @@ internal sealed class KeycloakAuthIdentityProvider(KeycloakAuthClient keycloakAu
         }
     }
 
+    public Result<string> BuildAuthorizationUrl(AuthorizationUrlRequestModel request)
+    {
+        if (_options.ConfidentialClientId.IsNullOrWhiteSpace())
+        {
+            return AuthErrors.IdentityProviderFailure(
+                "Keycloak client ID (Keycloak:ConfidentialClientId) is not configured.");
+        }
+
+        var authorizationUrl = _options.ResolveAuthorizationUrl();
+        if (authorizationUrl.IsNullOrWhiteSpace())
+        {
+            return AuthErrors.IdentityProviderFailure("Keycloak AuthorizationUrl or Authority is not configured.");
+        }
+
+        var queryParameters = new List<string>
+        {
+            $"client_id={Uri.EscapeDataString(_options.ConfidentialClientId)}",
+            "response_type=code",
+            $"redirect_uri={Uri.EscapeDataString(request.RedirectUri)}",
+            $"scope={Uri.EscapeDataString(request.Scope)}",
+            $"state={Uri.EscapeDataString(request.State)}"
+        };
+
+        if (request.CodeChallenge.IsNotNullOrWhiteSpace())
+        {
+            queryParameters.Add($"code_challenge={Uri.EscapeDataString(request.CodeChallenge)}");
+            if (request.CodeChallengeMethod.IsNotNullOrWhiteSpace())
+            {
+                queryParameters.Add($"code_challenge_method={Uri.EscapeDataString(request.CodeChallengeMethod)}");
+            }
+        }
+
+        if (request.IdentityProviderHint.IsNotNullOrWhiteSpace())
+        {
+            queryParameters.Add($"kc_idp_hint={Uri.EscapeDataString(request.IdentityProviderHint)}");
+        }
+
+        var separator = authorizationUrl.Contains('?', StringComparison.Ordinal) ? "&" : "?";
+        return Result.Success($"{authorizationUrl}{separator}{string.Join("&", queryParameters)}");
+    }
+
+    public async Task<Result<AuthTokenModel>> ExchangeAuthorizationCodeAsync(AuthCodeExchangeModel request,
+                                                                           CancellationToken cancellationToken = default)
+    {
+        if (!HasClientCredentials())
+        {
+            return AuthErrors.IdentityProviderFailure(
+                "Keycloak client credentials (Keycloak:ConfidentialClientId and Keycloak:ConfidentialClientSecret) are not configured.");
+        }
+
+        try
+        {
+            return await keycloakAuthClient.ExchangeAuthorizationCodeAsync(request, cancellationToken);
+        }
+        catch (HttpRequestException ex)
+        {
+            logger.LogError(ex, "Keycloak authorization code exchange failed");
+            return AuthErrors.IdentityProviderFailure("Unable to reach Keycloak identity provider.");
+        }
+        catch (InvalidOperationException ex)
+        {
+            logger.LogError(ex, "Keycloak configuration error during authorization code exchange");
+            return AuthErrors.IdentityProviderFailure(ex.Message);
+        }
+    }
+
     public async Task<Result> LogoutAsync(string refreshToken,
                                           CancellationToken cancellationToken = default)
     {
@@ -57,6 +123,6 @@ internal sealed class KeycloakAuthIdentityProvider(KeycloakAuthClient keycloakAu
     }
 
     private bool HasClientCredentials() =>
-        !string.IsNullOrWhiteSpace(_options.ConfidentialClientId) &&
-        !string.IsNullOrWhiteSpace(_options.ConfidentialClientSecret);
+        _options.ConfidentialClientId.IsNotNullOrWhiteSpace() &&
+        _options.ConfidentialClientSecret.IsNotNullOrWhiteSpace();
 }

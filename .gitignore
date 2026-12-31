@@ -480,3 +480,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Umbraco CMS runtime/temp data
+**/umbraco/Data/TEMP/
+**/umbraco/Logs/
+**/umbraco/Data/*.sqlite.db*

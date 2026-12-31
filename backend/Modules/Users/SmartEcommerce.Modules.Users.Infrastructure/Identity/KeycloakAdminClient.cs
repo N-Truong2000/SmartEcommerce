@@ -9,7 +9,7 @@ internal sealed class KeycloakAdminClient(HttpClient httpClient,
                                                         CancellationToken cancellationToken = default)
     {
         var adminUsersUrl = _options.ResolveAdminUsersUrl();
-        if (string.IsNullOrWhiteSpace(adminUsersUrl))
+        if (adminUsersUrl.IsNullOrWhiteSpace())
         {
             return UserErrors.IdentityProviderFailure("Keycloak AdminUrl or Authority is not configured.");
         }
@@ -28,7 +28,7 @@ internal sealed class KeycloakAdminClient(HttpClient httpClient,
         }
 
         var locationHeader = response.Headers.Location?.PathAndQuery;
-        if (string.IsNullOrWhiteSpace(locationHeader))
+        if (locationHeader.IsNullOrWhiteSpace())
         {
             return UserErrors.IdentityProviderFailure("Keycloak did not return a Location header for the created user.");
         }
@@ -41,7 +41,7 @@ internal sealed class KeycloakAdminClient(HttpClient httpClient,
         }
 
         var identityId = locationHeader[(index + usersSegment.Length)..].Trim('/');
-        return string.IsNullOrWhiteSpace(identityId)
+        return identityId.IsNullOrWhiteSpace()
             ? UserErrors.IdentityProviderFailure("Keycloak returned an empty identity ID.")
             : identityId;
     }

@@ -24,7 +24,7 @@ internal sealed class KeycloakRoleClaimsTransformation(IOptions<KeycloakOptions>
                                                 HashSet<string> existingRoles)
     {
         var realmAccess = identity.FindFirst("realm_access")?.Value;
-        if (string.IsNullOrWhiteSpace(realmAccess))
+        if (realmAccess.IsNullOrWhiteSpace())
         {
             return;
         }
@@ -41,7 +41,7 @@ internal sealed class KeycloakRoleClaimsTransformation(IOptions<KeycloakOptions>
             foreach (var role in rolesElement.EnumerateArray())
             {
                 var roleValue = role.GetString();
-                if (!string.IsNullOrWhiteSpace(roleValue) && existingRoles.Add(roleValue))
+                if (roleValue.IsNotNullOrWhiteSpace() && existingRoles.Add(roleValue))
                 {
                     identity.AddClaim(new Claim(ClaimTypes.Role, roleValue));
                 }
@@ -57,13 +57,13 @@ internal sealed class KeycloakRoleClaimsTransformation(IOptions<KeycloakOptions>
                                                    HashSet<string> existingRoles,
                                                    string audience)
     {
-        if (string.IsNullOrWhiteSpace(audience))
+        if (audience.IsNullOrWhiteSpace())
         {
             return;
         }
 
         var resourceAccess = identity.FindFirst("resource_access")?.Value;
-        if (string.IsNullOrWhiteSpace(resourceAccess))
+        if (resourceAccess.IsNullOrWhiteSpace())
         {
             return;
         }
@@ -81,7 +81,7 @@ internal sealed class KeycloakRoleClaimsTransformation(IOptions<KeycloakOptions>
             foreach (var role in rolesElement.EnumerateArray())
             {
                 var roleValue = role.GetString();
-                if (!string.IsNullOrWhiteSpace(roleValue) && existingRoles.Add(roleValue))
+                if (roleValue.IsNotNullOrWhiteSpace() && existingRoles.Add(roleValue))
                 {
                     identity.AddClaim(new Claim(ClaimTypes.Role, roleValue));
                 }

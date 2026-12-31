@@ -18,17 +18,17 @@ public sealed class User : BaseEntity
                                       string lastName,
                                       DateTimeOffset createdAtUtc)
     {
-        if (string.IsNullOrWhiteSpace(identityId))
+        if (identityId.IsNullOrWhiteSpace())
         {
             return UserErrors.InvalidIdentityId;
         }
 
-        if (string.IsNullOrWhiteSpace(email))
+        if (email.IsNullOrWhiteSpace())
         {
             return UserErrors.InvalidEmail;
         }
 
-        if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))
+        if (firstName.IsNullOrWhiteSpace() || lastName.IsNullOrWhiteSpace())
         {
             return UserErrors.InvalidName;
         }
@@ -52,7 +52,7 @@ public sealed class User : BaseEntity
                                 string lastName,
                                 DateTimeOffset updatedAtUtc)
     {
-        if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))
+        if (firstName.IsNullOrWhiteSpace() || lastName.IsNullOrWhiteSpace())
         {
             return Result.Failure(UserErrors.InvalidName);
         }

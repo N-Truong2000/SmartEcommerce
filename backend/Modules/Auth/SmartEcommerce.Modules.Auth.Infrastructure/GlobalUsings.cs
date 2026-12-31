@@ -2,6 +2,7 @@ global using Microsoft.Extensions.Configuration;
 global using Microsoft.Extensions.DependencyInjection;
 global using Microsoft.Extensions.Logging;
 global using Microsoft.Extensions.Options;
+global using SmartEcommerce.Common.Domain.Extensions;
 global using SmartEcommerce.Common.Domain.Results;
 global using SmartEcommerce.Common.Infrastructure.Auth;
 global using SmartEcommerce.Common.Presentation.Endpoints;

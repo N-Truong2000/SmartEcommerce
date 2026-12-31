@@ -15,7 +15,7 @@ public sealed class TestAuthHandler(IOptionsMonitor<AuthenticationSchemeOptions>
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
         if (!Request.Headers.TryGetValue(IdentityIdHeader, out var identityIdValues) ||
-            string.IsNullOrWhiteSpace(identityIdValues.ToString()))
+            identityIdValues.ToString().IsNullOrWhiteSpace())
         {
             return Task.FromResult(AuthenticateResult.NoResult());
         }
@@ -41,7 +41,7 @@ public sealed class TestAuthHandler(IOptionsMonitor<AuthenticationSchemeOptions>
         };
 
         if (Request.Headers.TryGetValue(RolesHeader, out var rolesVal) &&
-            !string.IsNullOrWhiteSpace(rolesVal.ToString()))
+            rolesVal.ToString().IsNotNullOrWhiteSpace())
         {
             var roles = rolesVal.ToString()
                 .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);

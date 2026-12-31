@@ -7,3 +7,5 @@ global using SmartEcommerce.Modules.Auth.Application.Abstractions;
 global using SmartEcommerce.Modules.Auth.Application.Features.Authentication;
 global using SmartEcommerce.Modules.Auth.Domain;
 global using SmartEcommerce.Modules.Users.Contracts;
+global using System.Security.Cryptography;
+global using System.Text.Json;
